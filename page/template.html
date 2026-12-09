@@ -4,30 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Automated Post-Quantum Migration</title>
-<meta name="description" content="Finds legacy crypto in your repos, opens tested migration pull requests to hybrid post-quantum, and checks the migration did not quietly keep the old lock. Every number is a sealed receipt you can re-derive in your browser.">
+<meta name="description" content="Finds legacy cryptography and P-256 certificate chains in your repositories, opens tested migration pull requests to a hybrid post-quantum key agreement, and checks the old lock is really gone. Chrome stops trusting P-256 certificate authority keys on 15 March 2027.">
 <meta name="theme-color" content="#02070c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 /*HOUSE_CSS*/
+details.honest .in h3{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:22px 0 8px}
+details.honest .in ol,details.honest .in ul{margin:0 0 10px;padding-left:20px}details.honest .in li{margin:0 0 6px}
+details.honest .in table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px}
+details.honest .in th,details.honest .in td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line2);padding:8px 8px 8px 0}
+details.honest .in th{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.steps{counter-reset:s;list-style:none;margin:30px 0 0;padding:0;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid var(--line2);color:var(--soft);font-size:15px;line-height:1.55}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--cyan);color:var(--cyan);font:600 14px/32px var(--mono);text-align:center}
+.steps li b{color:var(--ink)}
+.diagram{display:block;width:100%;max-width:880px;height:auto;margin:30px auto 0}
+.glass .out{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.6;min-height:24px}
+.glass .row{flex-wrap:wrap;gap:10px}
+.tick{color:var(--cyan)}.cross{color:var(--red)}
+.calc{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px 10px;font-size:13px;align-items:center;margin:8px 0 12px}
+.calc input{width:100%;background:#02070c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:7px 8px;font:500 13px var(--mono)}
+.calc .h{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:720px){.calc{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header class="hero" id="top">
-  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is sealed and waiting."></canvas>
   <div class="hero-shade"></div>
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · Automated Post-Quantum Migration</p>
-    <h1>Automated Post-Quantum Migration, <em>proven.</em></h1>
-    <p class="sub">Finds legacy crypto in your repos, opens tested migration pull requests to hybrid post-quantum, and checks the migration did not quietly keep the old lock.</p>
-    <div class="cta"><a class="btn primary" href="#result">See the result →</a><a class="btn ghost" href="#glass">Judge it yourself</a></div>
+    <h1>Post-quantum migration, <em>with receipts.</em></h1>
+    <p class="sub">Find the legacy locks. Open the tested pull request. Check the old lock is really gone.</p>
+    <div class="cta"><a class="btn primary" href="#result">See the receipts →</a><a class="btn ghost" href="#glass">Scan your own chain</a></div>
   </div>
   <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
 </header>
 
+<section class="pad" id="what">
+  <div class="wrap">
+    <p class="kline reveal">What it is</p>
+    <h2 class="claim reveal">A report tells you where the locks are. <b>This also opens the pull request.</b></h2>
+    <p class="lede reveal">It reads your repositories for the cryptography a quantum computer breaks, and for certificate chains Chrome is about to stop trusting.</p>
+    <p class="lede reveal">Where a change can be made in code, it writes it, runs your tests, and opens a pull request only if they pass. A person merges every one.</p>
+    <div class="acts" style="margin-top:44px">
+      <div class="act reveal"><span class="num">FIND</span><h3>The locks, and the chain.</h3><p>RSA, elliptic curves and weak hashes in code, config, keys and certificates. For a certificate it opens the file and says whether it is a certificate authority holding a P-256 key, which is what Chrome's rule is about.</p></div>
+      <div class="act reveal"><span class="num">MIGRATE</span><h3>A tested pull request.</h3><p>Key agreement moves to a hybrid post-quantum group through a small layer left in your repository, so the next change is one file. Tests before and after. If they break, nothing is opened.</p></div>
+      <div class="act reveal"><span class="num">VERIFY</span><h3>No silent fallback.</h3><p>It runs real handshakes. A client offering only the old group must be refused. It tells a correct migration from one that looks hybrid and still lets the old lock back in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="deadline">
+  <div class="wrap">
+    <p class="kline reveal">The deadline</p>
+    <h2 class="claim reveal">15 March 2027: <b>Chrome plans to stop trusting P-256 certificate authority keys.</b></h2>
+    <p class="lede reveal">Chrome says it intends to reject a certificate whose chain relies on a certificate authority with an ECDSA P-256 key. About a quarter of unexpired certificates it trusts were in that position on 2 December 2026.</p>
+    <p class="lede reveal">A site's own P-256 key is not named. The fix is a new certificate from another authority, not a code change.</p>
+    <p class="lede reveal">Sources, read on 9 December 2026: <a class="src" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google's announcement, 3 December 2026 ↗</a> and <a class="src" href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">the Chrome Root Program's notice to certificate authorities, 4 December 2026 ↗</a>.</p>
+    <details class="honest reveal"><summary>Exactly what Google wrote, and what it did not</summary><div class="in">
+      <p><b>The announcement.</b> "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1)." Sites whose certificates chain to such an authority "will need a new certificate to stay trusted by default in Chrome", and after that date Chrome "will display a full-page interstitial". It adds that operators should migrate their own server keys away from P-256 and adopt hybrid ML-KEM key agreement, X25519MLKEM768.</p>
+      <p><b>The notice to authorities</b> adds the detail. It says starting at 00:00:00 UTC on 15 March 2027 Chrome plans to block chains with a P-256 CA key in them, covering roots and subordinate authorities including cross-certificates; that it expects to enforce this in Chrome 164 and higher; that it applies "regardless of when they were issued or when they expire"; and that "a leaf certificate with a P-256 key will continue to work as long as no CA certificate in its chain uses P-256". On 2 December 2026 about 330 subordinate authority certificates and 3 roots used P-256 keys.</p>
+      <p><b>What is not promised.</b> The words are "intends" and "plans". Google also writes that it "may need to take further action", including "moving this date earlier", with less notice than usual. The current Chrome Root Program policy has no key-algorithm rule of its own yet; these two posts are the primary text today. Treat 15 March 2027 as the date to plan against, not as a guarantee.</p>
+      <p><b>What this page asserts.</b> Only what is quoted above, as read on 9 December 2026. Everything else about the deadline in the press is not relied on here.</p></div></details>
+  </div>
+</section>
+
 <section class="pad" id="result">
   <div class="wrap">
     <p class="kline reveal">The result</p>
-    <h2 class="claim reveal">One sealed run. <b>Every number re-derived here.</b></h2>
+    <h2 class="claim reveal">Sealed runs. <b>Every number re-derived here.</b></h2>
     <div class="stats" id="receipts">Sealing now.</div>
   </div>
 </section>
@@ -35,26 +82,182 @@
 <section class="pad alt" id="claims">
   <div class="wrap">
     <p class="kline reveal">The claims, written down first</p>
-    <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
+    <h2 class="claim reveal">The pass marks were fixed <b>before each run.</b></h2>
     <div class="stack reveal" id="claimStack">Sealing now.</div>
+    <p class="lede reveal">Each claim names its control, the case that must come out the other way. A failed claim stays here, in red. M1 writes to repositories, so its run waits for Simon Gant to say go.</p>
+  </div>
+</section>
+
+<section class="pad" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Four steps. <b>No install.</b></h2>
+    <ol class="steps reveal">
+      <li><b>Press "Scan what is in the box"</b> below. It holds a three-certificate chain with a P-256 intermediate. See which certificate Chrome's rule reaches.</li>
+      <li><b>Paste your own</b>: a chain, an nginx or HAProxy config, or code. Nothing leaves your device, and it never prints your lines.</li>
+      <li><b>Press "Make the blind test again here".</b> Your browser rebuilds the corpus from its seed, checks it against hashes committed before any scan, and scores both scanners.</li>
+      <li><b>Open How it works, the blueprint and the brochure for your role.</b> The roll-out is in the brochure.</li>
+    </ol>
   </div>
 </section>
 
 <section class="pad proof" id="glass">
   <div class="wrap">
-    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
-    <p class="sub2 reveal">Your browser reads the recorded run and rules on every claim with the same gated code.</p>
-    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Do it yourself.</span></h2>
+    <p class="sub2 reveal">Everything below runs the same code the sealed runs used, in this tab.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Scan it in this tab</h3>
+      <label for="box" class="lab">A certificate chain, a config or some code</label>
+      <textarea id="box" rows="9" spellcheck="false" style="width:100%;background:#02070c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px;font:500 12px/1.4 var(--mono)"></textarea>
+      <div class="row"><button id="scan" class="btn primary" type="button">Scan what is in the box</button><button id="rejudge" class="btn ghost" type="button">Judge the claims again</button><button id="rerun" class="btn ghost" type="button">Make the blind test again here</button></div>
+      <p class="out" id="scanOut" aria-live="polite">Press a button. Nothing leaves your device.</p>
+      <p class="out" id="rejudgeOut" aria-live="polite">Judging again reads the recorded runs. Making the blind test again takes a few seconds.</p>
+    </div>
     <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
-      <p><b>One sealed run is one sealed run.</b> It says nothing about other inputs.</p>
-      <p><b>Nothing is claimed early.</b> A claim with no run behind it says "sealing now".</p>
+      <p><b>A text lens, not a network scanner.</b> cert-scan, the claim that is measured, reads files you give it. A separate small tool reads the chain a live site serves; its dated result is under How it works and is not one of the claims.</p>
+      <p><b>The blind test is one sealed run, AI-made.</b> The corpus came from a seeded generator written by a helper that never saw the scanner, and its labels are the generator's own. It shows recall on that corpus. It does not say what recall is on your code.</p>
+      <p><b>Migration covers key agreement only.</b> The recipes are Node TLS options and nginx, HAProxy and Apache curve settings. Signatures, certificates and every other shape are listed for a person, not changed.</p>
+      <p><b>No pull request can fix a certificate authority.</b> Only the authority can. The tool says so in the pull request and changes nothing for it.</p>
+      <p><b>Made-up repositories only.</b> M1 and V1 were built and run on repositories made for the test. M1's run on real repositories has not been made: it waits for Simon Gant.</p>
+      <p><b>Handshake checks need Node 25 and openssl.</b> The build makes V1 again on every change, and the tests run the M1 rehearsal. Neither runs in this tab.</p>
+      <p><b>The hybrid layer is not interoperable.</b> It is modelled on the X-Wing proposal and built on Node's own cryptography. It is for the program's own key establishment. TLS itself uses the platform's X25519MLKEM768.</p>
       <p><b>A failed claim stays.</b> It is kept on this page, in red.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Read the files. Change what can be changed. <b>Measure what changed.</b></h2>
+    <svg class="diagram reveal" viewBox="0 0 880 230" role="img" aria-label="Four boxes in a row: cert-scan reads files and certificates; migrate-pr applies a recipe, runs the repository's tests before and after; a pull request is opened only if they pass and a person merges it; migrate-verify runs real handshakes and checks for a silent fallback to the old group. Below, a dashed arrow from a failed test back to nothing opened.">
+      <g font-family="JetBrains Mono, monospace" font-size="12" fill="#c9d6e2">
+        <g stroke="#1a2c3f" fill="#06111b"><rect x="10" y="40" width="190" height="70" rx="10"/><rect x="236" y="40" width="190" height="70" rx="10"/><rect x="462" y="40" width="190" height="70" rx="10" stroke="#ffcf6a"/><rect x="688" y="40" width="182" height="70" rx="10"/></g>
+        <g text-anchor="middle"><text x="105" y="68">cert-scan</text><text x="105" y="88" fill="#7d93a8">files · keys · certificates</text><text x="331" y="68">migrate-pr</text><text x="331" y="88" fill="#7d93a8">recipe · tests before, after</text><text x="557" y="68" fill="#ffcf6a">pull request</text><text x="557" y="88" fill="#7d93a8">a person merges it</text><text x="779" y="68">migrate-verify</text><text x="779" y="88" fill="#7d93a8">handshakes · no fallback</text></g>
+        <g stroke="#49e8c8" fill="none" stroke-width="1.5"><path d="M200 75 H236"/><path d="M426 75 H462"/><path d="M652 75 H688"/></g>
+        <path d="M331 114 C331 190 331 190 331 190" stroke="#ff6b6b" fill="none" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="345" y="170" fill="#ff6b6b">tests fail after the change: the branch is dropped, the tree put back,</text><text x="345" y="188" fill="#ff6b6b">nothing is opened</text>
+        <text x="10" y="22" fill="#7d93a8">what each step hands the next: findings, a patch, a pull request, a verdict</text>
+      </g>
+    </svg>
+    <div class="acts" style="margin-top:36px">
+      <div class="act reveal"><span class="num">1 · FIND</span><h3>Open the certificate.</h3><p>A certificate is read byte by byte: which key it holds, and whether it is a certificate authority. That is the difference between a chain Chrome rejects and one it keeps.</p></div>
+      <div class="act reveal"><span class="num">2 · MIGRATE</span><h3>Change, test, then open.</h3><p>A recipe rewrites a setting to the layer's hybrid groups. Your tests run before and after. Only a pass, with the old setting gone, becomes a pull request.</p></div>
+      <div class="act reveal"><span class="num">3 · VERIFY</span><h3>Measure, don't grep.</h3><p>A client that offers only the old group is sent at the migrated server. If it gets in, the migration is wrong, whatever the text says.</p></div>
+    </div>
+    <details class="honest reveal"><summary>Traced from a real run: the chains some real sites serve today</summary><div class="in" id="liveTrace">The recorded reading is loaded when this page opens.</div></details>
+    <details class="honest reveal"><summary>Traced from a real run: the verifier on a right migration and a wrong one</summary><div class="in" id="trace">The recorded runs are read when this page opens.</div></details>
+    <details class="honest reveal"><summary>Traced from a real run: the migration engine on made-up repositories</summary><div class="in" id="rehearsal">The recorded rehearsal is read when this page opens.</div></details>
+    <details class="honest reveal"><summary>Words used on this page</summary><div class="in">
+      <table><tr><th>Word</th><th>What it means here</th></tr>
+      <tr><td>Hybrid</td><td>Two locks at once: a classical one (X25519) and a post-quantum one (ML-KEM-768). The secret is made from both, so it holds if either holds.</td></tr>
+      <tr><td>X25519MLKEM768</td><td>The name of that hybrid in TLS. Chrome, Node and OpenSSL 3.5 offer it by default.</td></tr>
+      <tr><td>P-256</td><td>A common elliptic curve (also called prime256v1 or secp256r1). A quantum computer breaks it.</td></tr>
+      <tr><td>Certificate authority (CA)</td><td>The body that signs site certificates. Its certificate sits in the chain a browser checks.</td></tr>
+      <tr><td>Chain</td><td>A site certificate, the authorities that vouch for it, and a root the browser already trusts.</td></tr>
+      <tr><td>Agility layer</td><td>One small folder (pq-agility) that says which key agreement the program uses. The next upgrade is an edit to suite.json.</td></tr>
+      <tr><td>Silent fallback</td><td>A migration that looks done but still lets the old primitive in: a P-256 client still connects, or one half of the hybrid is dropped.</td></tr>
+      <tr><td>Recipe</td><td>One rewrite the migrator knows how to make, with a line it must change and a line it must leave alone.</td></tr>
+      <tr><td>Mutation gate</td><td>Every operator in the code is flipped, one at a time. The tests must notice each flip.</td></tr>
+      <tr><td>Blind corpus</td><td>Test files made by a generator the scanner's author never saw, with hashes committed before the scan.</td></tr></table></div></details>
+    <details class="honest reveal"><summary>The same thing in plain steps</summary><div class="in">
+      <ol><li>Point cert-scan at a folder. It lists, for each file, line numbers and a family: P-256 authority, P-256 site certificate, RSA, another curve, or a weak hash. It never prints the line.</li>
+      <li>Hand a repository to migrate-pr. It looks for the settings it has a recipe for, runs your tests, writes the change on a new branch, runs them again, and checks the old setting is gone.</li>
+      <li>If anything fails, it deletes the branch, puts every file back as it was, and opens nothing. If everything passes, it pushes the branch and asks a person to review a pull request.</li>
+      <li>Hand the merged repository to migrate-verify. It starts your server, connects with three different clients, and reads what actually happened.</li></ol></div></details>
+  </div>
+</section>
+
+<section class="pad" id="blueprint">
+  <div class="wrap">
+    <p class="kline reveal">The blueprint</p>
+    <h2 class="claim reveal">Reuse what is proven. <b>Build only the three deltas.</b></h2>
+    <div class="wins" id="gates">
+      <div class="win reveal"><div class="n"><span data-bind="gateKilled">0</span> of <span data-bind="gateTotal">0</span></div><div class="lab">mutants killed across <span data-bind="gateFiles">0</span> gated files: every operator flipped, every flip noticed. Nothing baselined.</div></div>
+    </div>
+    <details class="honest reveal"><summary>The blueprint, organ by organ</summary><div class="in">
+      <h3>Reused, not rewritten</h3>
+      <ul><li><b>The quantum audit</b> (sjgant80-hub/quantum-exposure, commit ae38abc), byte for byte in <code>vendor/organs/quantum-exposure</code>. It is the scanner cert-scan is measured against. Its own blind test still has one failed claim, kept in red there.</li>
+      <li><b>The house standard</b>: the page kit, the seal, the mutation gate, the CI shape.</li></ul>
+      <h3>Built here, and gated by mutation</h3>
+      <ul><li><code>src/cert-scan.mjs</code>: a DER reader for certificates, keys and requests, a line scanner with a counter-example for every rule, and the chain verdict.</li>
+      <li><code>src/migrate-pr.mjs</code>: four recipes, the plan, the pull request text, and the one rule that matters: nothing is opened unless the repository's own tests pass before and after. It has no merge function.</li>
+      <li><code>src/migrate-verify.mjs</code> with <code>src/probe.mjs</code>: the verdict, and the instrument that takes the measurements.</li>
+      <li><code>layer/index.mjs</code>: the agility layer a migration installs. X25519 and ML-KEM-768 or ML-KEM-1024, made into one secret that depends on both; it fails closed on a broken key. Flipping from 768 to 1024 is a one-line change to <code>suite.json</code>.</li>
+      <li><code>src/synth.mjs</code>, <code>src/run.mjs</code>, <code>src/claims.mjs</code>: the made-up repositories, the scoring rule, the verdicts.</li></ul>
+      <h3>Not mutation-gated, and said so</h3>
+      <p>Three thin files talk to the disk, git, openssl and a child process: <code>hands.mjs</code>, <code>testcert.mjs</code> and <code>probe-run.mjs</code>. They decide nothing, and a test runs them end to end on real repositories in a temporary folder.</p>
+      <h3>How a claim is kept honest</h3>
+      <p>A claim and its bar are written in CLAIMS.md and sealed with the code, in a commit pushed before the run. The run records the seal's hash. The blind corpus's hashes were committed before any scan. CI makes each run again and compares it byte for byte.</p>
+      <h3>One thing the brief named that is not there</h3>
+      <p>The hybrid kit the brief pointed to in the house standard (a post-quantum test and a vendoring script) was never committed. The layer here is built on Node's own cryptography instead, and says so.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="brochure">
+  <div class="wrap">
+    <p class="kline reveal">For the people who sign it off</p>
+    <h2 class="claim reveal">What it does for <b>your business.</b></h2>
+    <div class="acts">
+      <div class="act reveal"><span class="num">CISO</span><h3>A list you can act on, with a date on it.</h3><p>Every legacy lock by file and line, certificates opened rather than guessed at, and the ones Chrome's rule reaches called out. A migration comes with evidence, not a promise.</p></div>
+      <div class="act reveal"><span class="num">CTO</span><h3>The next upgrade is a config change.</h3><p>The migration leaves a small layer behind. Moving to a larger post-quantum parameter set later is one edit, with the same verifier to check it.</p></div>
+      <div class="act reveal"><span class="num">PLATFORM TEAM</span><h3>Pull requests you can review.</h3><p>One branch, a plain description, tests green before and after, and a list of what it did not touch. You merge. Nothing runs against production.</p></div>
+    </div>
+    <details class="honest reveal"><summary>The brochure: every role, the deadline, roll-out, security, risks and the case for the board</summary><div class="in">
+      <h3>What it does, in one paragraph</h3>
+      <p>It reads repositories, configuration, keys and certificates for the cryptography a quantum computer breaks (RSA, elliptic curves, SHA-1, MD5, weak ciphers and protocols), and opens certificates to find P-256 certificate authorities. For the settings it has a recipe for it writes the change to a hybrid post-quantum key agreement, proves your tests still pass, and opens a pull request. It then checks, by real handshakes, that the old primitive can no longer get in.</p>
+      <h3>Benefit by role</h3>
+      <ul><li><b>CISO:</b> a defensible inventory with line numbers and a deadline; a verifier that distinguishes "looks migrated" from "is migrated"; nothing leaves your network.</li>
+      <li><b>CTO:</b> a migration path that is code review, not a project; a layer that makes the next change small; open source you can read.</li>
+      <li><b>Platform and infrastructure team:</b> small pull requests with your own tests as the gate; a rehearsal on made-up repositories you can run first; a clear list of what needs a person.</li>
+      <li><b>Board:</b> a dated external deadline with a named source, a way to show progress that does not depend on anyone's say-so, and no change merged without a human.</li></ul>
+      <h3>The deadline, and what a team must do about it</h3>
+      <ul><li><b>Find out first.</b> Chain files and configs: run cert-scan. Live sites: the chain a host serves can be read with a handshake (<code>tools/live-chains.mjs</code>); a root is not sent, so a P-256 root is not seen that way.</li>
+      <li><b>If a certificate authority in your chain is P-256, only that authority can fix it.</b> Ask it, or your hosting provider, for a certificate from a chain with no P-256 CA key. Google's notice tells authorities to move now: a 90-day certificate issued from a P-256 authority on or after 15 December 2026 is still valid on 15 March 2027 and will stop working in Chrome before it expires.</li>
+      <li><b>A site's own P-256 key is not named by the rule</b> and keeps working for now. Google still encourages moving it, and adopting the hybrid key agreement; that part is code, and is what the migration does.</li></ul>
+      <h3>What the migration changes, exactly</h3>
+      <table><tr><th>Where</th><th>Before</th><th>After</th></tr>
+      <tr><td>Node tls and https options</td><td><code>ecdhCurve: 'prime256v1'</code> (or another classical name)</td><td><code>ecdhCurve: pq.tlsGroups()</code>, which reads <code>pq-agility/suite.json</code>: hybrid first, X25519 behind it with an end date</td></tr>
+      <tr><td>nginx</td><td><code>ssl_ecdh_curve prime256v1;</code></td><td>the suite's groups</td></tr>
+      <tr><td>HAProxy</td><td><code>ssl-default-bind-curves P-256:P-384</code></td><td>the suite's groups</td></tr>
+      <tr><td>Apache</td><td><code>SSLOpenSSLConfCmd Curves prime256v1</code></td><td>the suite's groups</td></tr></table>
+      <p>Anything else it finds goes in the pull request under "Left for a person". It never guesses.</p>
+      <h3>Roll-out</h3>
+      <ol><li><b>Read only.</b> Run cert-scan over your repositories. Nothing is written.</li>
+      <li><b>Rehearse.</b> Run the engine on the made-up repositories in this repository. See it open some and hold some back.</li>
+      <li><b>One repository.</b> Pick a low-risk one with good tests. Review the pull request as you would any other.</li>
+      <li><b>Test your oldest clients</b> against the branch. A client that speaks only P-256 will be refused: that is the aim, and the risk.</li>
+      <li><b>Merge, then verify.</b> Run the verifier on the merged repository. Keep its record.</li>
+      <li><b>Widen.</b> Repeat. Run cert-scan again; what is left is for a person, and the report says so.</li></ol>
+      <h3>Security and data protection</h3>
+      <ul><li>It runs on your machine or in your CI. It reads files and writes a branch. It sends nothing anywhere; the only network step is opening the pull request with your own GitHub login, and only a person you name can start that.</li>
+      <li>A finding is a file, a line number and a family, never the line itself, so a report cannot republish a secret.</li>
+      <li>The layer uses Node's own OpenSSL: no download, no new dependency. Its keys and secrets stay in memory.</li>
+      <li>Every sealed result can be made again from the seal by anyone. The page re-derives P1 in your browser; CI re-makes P1 and V1 on every push.</li></ul>
+      <h3>Fit, scale and failure modes</h3>
+      <ul><li>Reading is linear in the size of the files. The migration runs your tests twice per repository, so the cost is your test time.</li>
+      <li>If a test breaks, nothing is opened and the tree is restored byte for byte. If your tests already fail, it refuses to start, because a failure after could not be told from the one before.</li>
+      <li>If the branch cannot be pushed, or the old setting is still there afterwards, it drops the branch and says why.</li></ul>
+      <h3>Support and ownership</h3>
+      <p>MIT licence, holder Simon Gant. Supplied by AI Native Solutions, which supports it. The price, service terms and data-processing terms are agreed per deployment; none is quoted here. Source, claims and every receipt are in the public repository linked in the footer.</p>
+      <h3>What you do today, and what this is not</h3>
+      <ul><li><b>Search for the names.</b> Finds the words, not the certificates, and cannot tell a certificate authority from a site key.</li>
+      <li><b>A discovery report.</b> Tells you where to look; someone still writes and tests every change. This opens the change.</li>
+      <li><b>Not a certificate service.</b> It cannot issue or replace a certificate. It is not a post-quantum certificate: the public web has none to deploy yet, and Google's own plan for that is Merkle Tree Certificates.</li>
+      <li><b>Not an audit of your whole estate.</b> It reads what it is pointed at.</li></ul>
+      <h3>Risks, answered straight</h3>
+      <ul><li><b>Will it break my clients?</b> A client that speaks only the old group will be refused after the migration. That is deliberate, and it is the main thing to test.</li>
+      <li><b>How good is the finding?</b> On one AI-made blind corpus, the number on this page. On your code it will differ, and it misses shapes it has no rule for. The result of this build's own blind test is shown in red or green above, not described here.</li>
+      <li><b>Can it be wrong in a pull request?</b> Yes. That is why tests run first and a person reviews. It has no recipe for most code, and says so rather than guess.</li>
+      <li><b>Is the hybrid layer standard?</b> It is built on standard parts (X25519 and ML-KEM-768 from FIPS 203) and modelled on a draft combiner. It is not interoperable with other libraries, and has had no independent audit. Use TLS's own X25519MLKEM768 for connections.</li>
+      <li><b>Has it run on real repositories?</b> Not yet. M1's run on real repositories waits for its owner to say go. Until then it is shown only on made-up ones.</li>
+      <li><b>What if Google moves the date?</b> Google says it may, with less notice. The scan is the same either way.</li></ul>
+      <h3>The case for the board</h3>
+      <p>There is a dated, public, external deadline. The first step costs nothing but a read. The change is a reviewable pull request with the team's own tests as the gate, nothing merges without a person, and every claim on this page can be checked or re-made by someone who does not trust us.</p></div></details>
   </div>
 </section>
 
 <footer>
   <div class="wrap frow">
-    <div><div class="brand">Automated Post-Quantum Migration</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div><div class="brand">Automated Post-Quantum Migration</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a> · <a href="https://github.com/sjgant80-hub/pq-migrate">the repository</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
     <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
   </div>
 </footer>

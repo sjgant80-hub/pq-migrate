@@ -1,0 +1,19 @@
+Automated Post-Quantum Migration: code under the MIT licence (LICENSE), copyright Simon Gant.
+
+- vendor/organs/quantum-exposure holds the quantum audit's scanner (detect, reader, lexicon, primitives, the eight rule
+  modules and the agility organ) from sjgant80-hub/quantum-exposure at commit ae38abc, MIT, copyright Simon Gant,
+  byte for byte. It is what cert-scan is measured against, and what the agility layer's idea of a gene suite comes from.
+- layer/ is the agility layer a migration installs into a repository. It uses Node.js's own cryptography (OpenSSL's
+  ML-KEM, FIPS 203, and X25519) and nothing downloaded. Its combiner is modelled on the X-Wing proposal
+  (draft-connolly-cfrg-xwing-kem): modelled on it, not interoperable with it.
+- test/fixtures/certs.mjs holds public test certificates made once with openssl for this repository: certificates and
+  certificate requests only, no private key.
+- genome/io.mjs, judge.mjs, lane.mjs, health.mjs and tombstone.mjs are the estate genome's hook template
+  (sjgant80-hub/estate-genome), MIT, copyright Simon Gant, byte for byte.
+- vendor/house holds the house kit (the crystal, the page script, the ship gate); vendor/fonts holds Fraunces, Hanken
+  Grotesk and JetBrains Mono (variable, latin), each under the SIL Open Font Licence 1.1, each folder carrying its licence.
+- The deadline this is built around is Google's: "Keeping HTTPS Connections Safe in Chrome", Chrome Security Team, 3 December
+  2026 (blog.google), and the Chrome Root Program's notice "Chrome will soon block certificate chains that include P-256 CA
+  keys" on the CCADB public list, 4 December 2026. Both were read on 9 December 2026.
+- The blind corpus generator (blind/gen) was written by a helper model that never saw the scanner; see CLAIMS.md.
+- The architecture the estate builds on is the Konomi architecture, created by Thomas Frumkin.

@@ -6,11 +6,20 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 export const GATED = [
+  ['src/cert-scan.mjs', ['test/cert-scan.test.mjs', 'test/cert-scan-der.test.mjs']],
+  ['layer/index.mjs', ['test/layer.test.mjs']],
+  ['src/probe.mjs', ['test/probe.test.mjs']],
+  ['src/migrate-pr.mjs', ['test/migrate-pr.test.mjs']],
+  ['src/migrate-verify.mjs', ['test/verify.test.mjs']],
+  ['src/synth.mjs', ['test/synth.test.mjs']],
+  ['src/run.mjs', ['test/run.test.mjs']],
   ['src/claims.mjs', ['test/claims.test.mjs']],
   ['genome/cell.mjs', ['test/page.test.mjs']],
 ];
 export const NOTHING_TO_MUTATE = {
   'genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs': "the estate genome's hook template, byte for byte; gated in estate-genome",
+  'vendor/organs/quantum-exposure/*.mjs': 'the audit, byte for byte from quantum-exposure commit ae38abc; gated there, mutation CLEAN (1335 of 1335 over 19 files at its round 3)',
+  'src/hands.mjs, src/testcert.mjs, src/probe-run.mjs': 'thin glue to the disk, git, openssl and a child process: it decides nothing, and is exercised end to end by test/rehearsal.test.mjs (real repositories in a temp folder, real handshakes). Not mutation-gated, and not counted as a pass.',
   'vendor/house/**': 'the house kit and its ship gate, byte for byte; gated in house-standard',
 };
 
@@ -35,7 +44,7 @@ const files = Object.fromEntries(Object.entries(committed.files).filter(([f]) =>
 let bad = 0;
 for (const [file, tests] of GATED) {
   if (only && only !== file) continue;
-  const r = spawnSync(process.execPath, [witness, 'mutate', file, '--cap', '100000', '--timeout', '120000', '--test', 'node', '--test', ...tests], { encoding: 'utf8', maxBuffer: 64 << 20 });
+  const r = spawnSync(process.execPath, [witness, 'mutate', file, '--cap', '100000', '--timeout', '60000', '--test', 'node', '--test', ...tests], { encoding: 'utf8', maxBuffer: 64 << 20 });
   const out = r.stdout || '';
   let j = null;
   try { j = JSON.parse(out.slice(out.indexOf('{'), out.lastIndexOf('}') + 1)); } catch { j = null; }
@@ -49,6 +58,6 @@ for (const [file, tests] of GATED) {
 }
 if (!checkMode) {
   const total = Object.values(files).reduce((a, f) => a + f.total, 0), killed = Object.values(files).reduce((a, f) => a + f.killed, 0);
-  writeFileSync('data/gates.json', JSON.stringify({ witness: 'v0.6', total, killed, clean: Object.values(files).every((f) => f.clean), files, nothingToMutate: NOTHING_TO_MUTATE }, null, 1) + '\n');
+  writeFileSync('data/gates.json', JSON.stringify({ witness: 'v0.7', total, killed, clean: Object.values(files).every((f) => f.clean), files, nothingToMutate: NOTHING_TO_MUTATE }, null, 1) + '\n');
 }
 process.exit(bad ? 1 : 0);

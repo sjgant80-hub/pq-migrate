@@ -3,5 +3,125 @@
   "path": ".github/workflows/gate.yml",
   "primitive": "git-sha1",
   "why": "GitHub can pin an Action only by its commit id: git's hash, hardened against collisions, the strongest pin GitHub offers. The pin is one exact commit of the gate, never a moving tag. Move to a content-hash pin when GitHub supports one."
+ },
+ {
+  "path": "data/sample.json",
+  "primitive": "p-256",
+  "why": "The example chain in the page's box: public test certificates made for this repository, certificates only and no private key. They are the thing the scanner is shown, not a lock this build relies on."
+ },
+ {
+  "path": "data/sample.json",
+  "primitive": "rsa",
+  "why": "The example chain in the page's box: public test certificates made for this repository, certificates only and no private key. They are the thing the scanner is shown, not a lock this build relies on."
+ },
+ {
+  "path": "data/sample.json",
+  "primitive": "rsa-pkcs1",
+  "why": "The example chain in the page's box: public test certificates made for this repository, certificates only and no private key. They are the thing the scanner is shown, not a lock this build relies on."
+ },
+ {
+  "path": "data/sample.json",
+  "primitive": "x509-classic",
+  "why": "The example chain in the page's box: public test certificates made for this repository, certificates only and no private key. They are the thing the scanner is shown, not a lock this build relies on."
+ },
+ {
+  "path": "index.html",
+  "primitive": "ecdh",
+  "why": "The page inlines the scanner's rule table and its examples, byte for byte, so a visitor can scan in the tab. They name every primitive the scanner looks for; the page relies on none of them."
+ },
+ {
+  "path": "index.html",
+  "primitive": "ecdsa",
+  "why": "The page inlines the scanner's rule table and its examples, byte for byte, so a visitor can scan in the tab. They name every primitive the scanner looks for; the page relies on none of them."
+ },
+ {
+  "path": "index.html",
+  "primitive": "jwt-ps",
+  "why": "The page inlines the scanner's rule table and its examples, byte for byte, so a visitor can scan in the tab. They name every primitive the scanner looks for; the page relies on none of them."
+ },
+ {
+  "path": "index.html",
+  "primitive": "md5",
+  "why": "The page inlines the scanner's rule table and its examples, byte for byte, so a visitor can scan in the tab. They name every primitive the scanner looks for; the page relies on none of them."
+ },
+ {
+  "path": "index.html",
+  "primitive": "p-256",
+  "why": "The page inlines the scanner's rule table and its examples, byte for byte, so a visitor can scan in the tab. They name every primitive the scanner looks for; the page relies on none of them."
+ },
+ {
+  "path": "index.html",
+  "primitive": "rsa",
+  "why": "The page inlines the scanner's rule table and its examples, byte for byte, so a visitor can scan in the tab. They name every primitive the scanner looks for; the page relies on none of them."
+ },
+ {
+  "path": "index.html",
+  "primitive": "secp256k1",
+  "why": "The page inlines the scanner's rule table and its examples, byte for byte, so a visitor can scan in the tab. They name every primitive the scanner looks for; the page relies on none of them."
+ },
+ {
+  "path": "index.html",
+  "primitive": "sha1",
+  "why": "The page inlines the scanner's rule table and its examples, byte for byte, so a visitor can scan in the tab. They name every primitive the scanner looks for; the page relies on none of them."
+ },
+ {
+  "path": "index.html",
+  "primitive": "tls-classic",
+  "why": "The page inlines the scanner's rule table and its examples, byte for byte, so a visitor can scan in the tab. They name every primitive the scanner looks for; the page relies on none of them."
+ },
+ {
+  "path": "index.html",
+  "primitive": "x25519",
+  "why": "The page inlines the scanner's rule table and its examples, byte for byte, so a visitor can scan in the tab. They name every primitive the scanner looks for; the page relies on none of them."
+ },
+ {
+  "path": "layer/index.mjs",
+  "primitive": "x25519",
+  "why": "The classical half of a hybrid: the key is made from X25519 and ML-KEM-768 together, so it holds if either holds. Removing it would leave one primitive, which the verifier exists to refuse."
+ },
+ {
+  "path": "page/app.js",
+  "primitive": "tls-classic",
+  "why": "Page text that names the old setting a migration replaces (a label and a table), not a use of it."
+ },
+ {
+  "path": "page/template.html",
+  "primitive": "tls-classic",
+  "why": "Page text that names the old settings a migration replaces, in a table of before and after, not a use of them."
+ },
+ {
+  "path": "src/cert-scan.mjs",
+  "primitive": "ecdsa",
+  "why": "The scanner's own rule table and the example line each rule must find: they name every primitive it looks for. The scanner relies on none of them."
+ },
+ {
+  "path": "src/cert-scan.mjs",
+  "primitive": "jwt-ps",
+  "why": "The scanner's own rule table and the example line each rule must find: they name every primitive it looks for. The scanner relies on none of them."
+ },
+ {
+  "path": "src/cert-scan.mjs",
+  "primitive": "p-256",
+  "why": "The scanner's own rule table and the example line each rule must find: they name every primitive it looks for. The scanner relies on none of them."
+ },
+ {
+  "path": "src/cert-scan.mjs",
+  "primitive": "secp256k1",
+  "why": "The scanner's own rule table and the example line each rule must find: they name every primitive it looks for. The scanner relies on none of them."
+ },
+ {
+  "path": "src/cert-scan.mjs",
+  "primitive": "tls-classic",
+  "why": "The scanner's own rule table and the example line each rule must find: they name every primitive it looks for. The scanner relies on none of them."
+ },
+ {
+  "path": "src/migrate-pr.mjs",
+  "primitive": "tls-classic",
+  "why": "The migration recipes name the old curve settings they replace, and carry an example line for each: text about the old setting, not a use of it."
+ },
+ {
+  "path": "src/testcert.mjs",
+  "primitive": "x509-classic",
+  "why": "A throwaway Ed25519 certificate for a local test server, made by openssl at run time in a temporary folder and never kept. It exists so a handshake can be measured on this machine."
  }
 ]

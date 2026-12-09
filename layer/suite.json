@@ -1,0 +1,6 @@
+{
+ "version": 1,
+ "note": "Which key agreement this program uses. Change a value here and every caller of pq-agility moves with it; nothing else needs editing.",
+ "tls": { "groups": ["X25519MLKEM768", "X25519"], "classicUntil": "2030-01-01" },
+ "kem": { "id": "x25519-mlkem768" }
+}

@@ -1,31 +1,101 @@
 // app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
-// Every number it writes is worked out here from data/run.json by src/claims.mjs. With no run, it says "sealing now".
+// Every verdict it writes is worked out here from the recorded runs (data/run-*.json) by src/claims.mjs, and the two
+// buttons that scan and re-make run the same kernels the sealed runs used. With no run on file, a claim says "sealing now".
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
+const getJSON = async (p) => { try { const r = await fetch(p, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch { return null; } };
 const SEALING = '<span class="tag gd">sealing now</span>';
-const S = { run: null, verdicts: [], crystal: null };
+const WAITING = '<span class="tag gd">sealed · waiting for Simon\'s seal</span>';
+const PARTS = ['p1', 'v1', 'm1'];
+const LABELS = { p1: 'planted uses found on the blind corpus: the audit as it stands, then cert-scan', v1: 'subtly wrong migrations, then those the verifier refused' };
+const S = { run: { p1: null, v1: null, m1: null }, gates: null, live: null, rehearsal: null, commit: null, crystal: null };
+const bind = (key, text) => { for (const e of document.querySelectorAll(`[data-bind="${key}"]`)) e.textContent = text; };
+const tick = (ok) => (ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>');
+const FAMILY = { 'p256-ca-cert': 'P-256 certificate authority', 'p256-leaf-cert': 'P-256 site certificate', 'rsa-cert': 'RSA certificate', 'ecc-cert': 'other elliptic-curve certificate', p256: 'P-256 use', rsa: 'RSA use', ecc: 'elliptic-curve use', legacy: 'legacy cryptography' };
 
 function render() {
-  S.verdicts = CLAIMS.verdicts(S.run);
-  const rc = CLAIMS.receipts(S.run);
-  $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
-  $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
-  const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
-  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
-  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
+  const v = CLAIMS.verdicts(S.run), rc = CLAIMS.receipts(S.run), present = PARTS.filter((p) => S.run[p] && rcOf(p));
+  const waiting = S.run.m1 ? '' : `<div class="stat reveal"><div class="n" style="font-size:clamp(18px,5.2cqi,38px)"><span class="wait">waiting</span></div><div class="lab">M1, the tested pull request on real repositories: the claim, its bar and its control are sealed and pushed. The run waits for its owner. ${WAITING}</div><a class="src" href="https://github.com/sjgant80-hub/pq-migrate/blob/main/CLAIMS.md">the sealed claim ↗</a></div>`;
+  $('receipts').innerHTML = rc.length
+    ? rc.map((r, i) => `<div class="stat reveal"><div class="n" style="font-size:clamp(18px,5.2cqi,38px)"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(LABELS[present[i]] || r.label)}</div><a class="src" href="data/run-${present[i]}.json">receipt: the recorded ${present[i].toUpperCase()} run ↗</a></div>`).join('') + waiting
+    : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>${waiting}`;
+  $('claimStack').innerHTML = v.map((x) => `<div class="srow ${x.pass === false ? 'red' : x.pass === null ? 'gold' : ''}"><div class="d">${x.id}</div><div class="nm"><b>${esc(x.name)}</b><span>${esc(x.result)}</span><span>Bar: ${esc(x.bar)}</span>${x.pass === true ? '<span class="tag cy">pass</span>' : x.pass === false ? '<span class="tag rd">fail · kept</span>' : WAITING}</div></div>`).join('');
+  const n = (p) => v.filter((x) => x.pass === p).length;
+  $('facet').innerHTML = `${n(true)} claims passed, self-checked · ${n(false)} failed and kept · ${n(null)} sealed, waiting · point at a face`;
+  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (v[i] ? (v[i].pass === true ? 1 : v[i].pass === false ? 3 : 2) : 0)));
+  const g = S.gates;
+  bind('gateKilled', g ? String(g.killed) : '0'); bind('gateTotal', g ? String(g.total) : '0'); bind('gateFiles', g ? String(Object.keys(g.files).length) : '0');
+  trace();
+}
+// a receipt is shown only for a run that is on file
+const rcOf = (p) => CLAIMS.receipts({ [p]: S.run[p] }).length > 0;
+
+// ── the traces: what was recorded, as it was recorded ────────────────────────────────────────────────
+const CHECKS = ['no-old-primitive', 'layer-loads', 'kem-roundtrip', 'kem-needs-pq', 'kem-needs-classical', 'kem-fails-closed', 'tls-hybrid', 'tls-no-fallback', 'repo-tests'];
+function trace() {
+  const v = S.run.v1, out = [];
+  if (v) {
+    const all = [...v.correct.map((x) => ({ ...x, role: 'right' })), ...v.wrong.map((x) => ({ ...x, role: 'wrong' })), ...v.original.map((x) => ({ ...x, role: 'original' }))];
+    const pick = ['migrated-tls-api', 'groups-keep-p256-hidden', 'pq-half-dropped', 'fails-open', 'unmigrated-tls-api'].map((id) => all.find((x) => x.id === id)).filter(Boolean);
+    const cell = (x, id) => { const c = (x.checks || []).find((k) => k.id === id); return c ? (c.skipped ? '–' : tick(c.ok)) : ''; };
+    out.push(`<p><b>V1, as recorded.</b> Each column is one repository, measured. A tick is a check that held; a cross is one that did not. A wrong migration should fail the check named for it, and a right one none.</p><table><tr><th>Check</th>${pick.map((x) => `<th>${esc(x.id)}<br>(${esc(x.role)})</th>`).join('')}</tr>${CHECKS.map((id) => `<tr><td><code>${esc(id)}</code></td>${pick.map((x) => `<td>${cell(x, id)}</td>`).join('')}</tr>`).join('')}<tr><td>Verdict</td>${pick.map((x) => `<td>${x.verified ? 'verified' : 'refused'}</td>`).join('')}</tr></table>`);
+    const hidden = all.find((x) => x.id === 'groups-keep-p256-hidden');
+    if (hidden) out.push(`<p><b>The hidden one.</b> <code>groups-keep-p256-hidden</code> builds the old group's name from two pieces, so no text search can find it. Its text-search check ${tick(!hidden.failed.includes('no-old-primitive'))} passed, and only the handshake check (<code>tls-no-fallback</code>) ${tick(!hidden.failed.includes('tls-no-fallback'))} caught it: a client offering only the old group got in.</p>`);
+  } else out.push('<p>V1 has no recorded run yet. It is sealed and pending.</p>');
+  $('trace').innerHTML = out.join('');
+  const l = S.live;
+  $('liveTrace').innerHTML = l ? `<p><b>Read on ${esc(l.readOn)}.</b> ${esc(l.read)} of ${esc(l.hosts)} well-known sites answered, and <b>${esc(l.deadline)}</b> of them send a certificate authority with a P-256 key in the chain. Chrome's rule is about the chain Chrome builds to a root it trusts, which can differ from the one a server sends, so this is where to look and not a verdict. ${esc(l.note)}.</p><table><tr><th>Site</th><th>Site key</th><th>Authorities in the chain sent</th><th>P-256 authority sent</th></tr>${l.rows.filter((r) => r.certs).map((r) => `<tr><td>${esc(r.host)}</td><td>${esc(r.certs[0].key)}</td><td>${esc(r.certs.slice(1).map((c) => c.key).join(', ') || 'none sent')}</td><td>${r.deadline ? '<span class="cross">yes</span>' : 'no'}</td></tr>`).join('')}</table><p>The root is not sent by a server, so a P-256 root is not seen here. This under-counts. It is an observation on one day, not a claim.</p>` : 'The reading of live sites is not on file.';
+  const m = S.rehearsal;
+  $('rehearsal').innerHTML = m ? `<p><b>${esc(m.note)}.</b></p><table><tr><th>Made-up repository</th><th>Should</th><th>Did</th><th>Tests before, after</th><th>Changed</th><th>Left for a person</th><th>Tree put back</th></tr>${m.rows.map((r) => `<tr><td>${esc(r.id)}</td><td>${esc(r.expect)}</td><td>${esc(r.status)} ${tick(r.matches)}</td><td>${r.testsBefore === null ? '–' : tick(r.testsBefore)} ${r.testsAfter === null ? '–' : tick(r.testsAfter)}</td><td>${esc(r.edits.map((e) => `${e.path} ×${e.count}`).join(', ') || 'nothing')}</td><td>${esc(r.manual)}</td><td>${r.treeRestored === null ? 'n/a (a branch)' : tick(r.treeRestored)}</td></tr>`).join('')}</table>` : 'The rehearsal is not on file.';
+}
+
+// ── the buttons ──────────────────────────────────────────────────────────────────────────────────────
+function scan() {
+  const out = $('scanOut'), text = $('box').value;
+  const found = CERTSCAN.scanText('pasted', text), ch = CERTSCAN.chains(found);
+  if (found.length === 0) { out.innerHTML = 'Nothing found in what is in the box. That means no rule matched: safe primitives, comments and prose are not flagged.'; return; }
+  const d = CERTSCAN.DEADLINE;
+  out.innerHTML = found.map((f) => `line ${esc(f.line)} · <b>${esc(FAMILY[f.family] || f.family)}</b> · ${esc(f.via)}${f.deadline ? ' <span class="cross">Chrome\'s rule (' + esc(d.date) + ')</span>' : ''}`).join('<br>')
+    + (ch.length ? `<br><br>${ch.map((c) => `Chain: ${esc(c.certs)} certificates, ${esc(c.p256Ca)} certificate ${c.p256Ca === 1 ? 'authority' : 'authorities'} with a P-256 key. ${c.deadline ? '<b>Chrome\'s rule reaches this chain.</b> Only the authority can fix it: ask for a certificate from a chain with no P-256 authority.' : 'Chrome\'s rule does not reach this chain.'}`).join('<br>')}` : '');
 }
 function rejudge() {
   const again = CLAIMS.verdicts(S.run);
-  $('rejudgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
+  $('rejudgeOut').innerHTML = `<b>Judged again here.</b><br>${again.map((v) => `${v.id} ${v.pass === true ? 'pass ' + tick(true) : v.pass === false ? 'FAIL ' + tick(false) : 'sealed, waiting'} · ${esc(v.result)}`).join('<br>')}`;
 }
+const hex = async (text) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+async function rerun() {
+  const out = $('rejudgeOut'), kept = S.run.p1;
+  if (!kept || !S.commit) { out.textContent = 'There is no recorded P1 run to compare with, so there is nothing to make again.'; return; }
+  out.textContent = 'Making the corpus from its seed and checking it against the hashes committed before any scan…';
+  try {
+    const { generate } = await import('./blind/gen/gen.mjs'), RUNMOD = await import('./src/run.mjs');
+    const corpus = generate(RUNMOD.SEEDS.blind), names = Object.keys(corpus.files).sort();
+    let tree = '';
+    for (const p of names) tree += `${p}\0${await hex(corpus.files[p])}\n`;
+    const checks = [['the corpus tree', await hex(tree) === S.commit.treeSha256], ['its labels', await hex(JSON.stringify({ expected: corpus.expected, decoys: corpus.decoys })) === S.commit.labelsSha256], ['the seed', await hex(String(RUNMOD.SEEDS.blind)) === S.commit.seedSha256]];
+    out.innerHTML = `${checks.map(([k, ok]) => `${k} matches the hashes committed first ${tick(ok)}`).join('<br>')}<br>Scanning with both scanners…`;
+    const made = RUNMOD.runP1(corpus, checks.every(([, ok]) => ok)), recorded = { ...kept };
+    delete recorded.seal; delete recorded.sealCommit;
+    const same = JSON.stringify(made) === JSON.stringify(recorded);
+    out.innerHTML = `${checks.map(([k, ok]) => `${k} matches the hashes committed first ${tick(ok)}`).join('<br>')}<br><b>Made again in this tab.</b> cert-scan ${made.certScan.found} of ${made.corpus.expected}, the audit ${made.audit.found} of ${made.corpus.expected}: ${same ? 'identical to the recorded run, byte for byte' : 'DIFFERS from the recorded run'} ${tick(same)}<br>V1 needs Node 25 and openssl: the build makes it again on every change.`;
+  } catch (e) { out.textContent = 'This browser could not load the modules: ' + String(e && e.message ? e.message : e).slice(0, 160); }
+}
+
 const ready = (async () => {
   const published = await getJSON('data/published.json');
-  S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
+  for (const p of PARTS) S.run[p] = published && Array.isArray(published.parts) && published.parts.includes(p) ? await getJSON(`data/run-${p}.json`) : null;   // asked for only when it is on file
+  S.gates = await getJSON('data/gates.json');
+  S.live = await getJSON('data/live-chains.json');
+  S.rehearsal = await getJSON('data/rehearsal-m1.json');
+  S.commit = await getJSON('data/blind-commit.json');
+  const sample = await getJSON('data/sample.json');
+  $('box').value = sample && typeof sample.text === 'string' ? sample.text : '';
   render();
+  $('scan').addEventListener('click', scan);
   $('rejudge').addEventListener('click', rejudge);
+  $('rerun').addEventListener('click', rerun);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
-  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
+  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = CLAIMS.verdicts(S.run)[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept in red' : 'sealed, waiting'}`; }); }
   HOUSE.reveal(document); HOUSE.light(document);
 })();
-window.__build = { ready, S, render, rejudge };
+window.__build = { ready, S, render, rejudge, scan, rerun };

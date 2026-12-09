@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Automated Post-Quantum Migration</title>
-<meta name="description" content="Finds legacy crypto in your repos, opens tested migration pull requests to hybrid post-quantum, and checks the migration did not quietly keep the old lock. Every number is a sealed receipt you can re-derive in your browser.">
+<meta name="description" content="Finds legacy cryptography and P-256 certificate chains in your repositories, opens tested migration pull requests to a hybrid post-quantum key agreement, and checks the old lock is really gone. Chrome stops trusting P-256 certificate authority keys on 15 March 2027.">
 <meta name="theme-color" content="#02070c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -164,52 +164,255 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
 @media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
 @media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+details.honest .in h3{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:22px 0 8px}
+details.honest .in ol,details.honest .in ul{margin:0 0 10px;padding-left:20px}details.honest .in li{margin:0 0 6px}
+details.honest .in table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px}
+details.honest .in th,details.honest .in td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line2);padding:8px 8px 8px 0}
+details.honest .in th{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.steps{counter-reset:s;list-style:none;margin:30px 0 0;padding:0;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid var(--line2);color:var(--soft);font-size:15px;line-height:1.55}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--cyan);color:var(--cyan);font:600 14px/32px var(--mono);text-align:center}
+.steps li b{color:var(--ink)}
+.diagram{display:block;width:100%;max-width:880px;height:auto;margin:30px auto 0}
+.glass .out{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.6;min-height:24px}
+.glass .row{flex-wrap:wrap;gap:10px}
+.tick{color:var(--cyan)}.cross{color:var(--red)}
+.calc{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px 10px;font-size:13px;align-items:center;margin:8px 0 12px}
+.calc input{width:100%;background:#02070c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:7px 8px;font:500 13px var(--mono)}
+.calc .h{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:720px){.calc{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header class="hero" id="top">
-  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is sealed and waiting."></canvas>
   <div class="hero-shade"></div>
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · Automated Post-Quantum Migration</p>
-    <h1>Automated Post-Quantum Migration, <em>proven.</em></h1>
-    <p class="sub">Finds legacy crypto in your repos, opens tested migration pull requests to hybrid post-quantum, and checks the migration did not quietly keep the old lock.</p>
-    <div class="cta"><a class="btn primary" href="#result">See the result →</a><a class="btn ghost" href="#glass">Judge it yourself</a></div>
+    <h1>Post-quantum migration, <em>with receipts.</em></h1>
+    <p class="sub">Find the legacy locks. Open the tested pull request. Check the old lock is really gone.</p>
+    <div class="cta"><a class="btn primary" href="#result">See the receipts →</a><a class="btn ghost" href="#glass">Scan your own chain</a></div>
   </div>
-  <p class="facet" id="facet" aria-live="polite">Sealing now · the gold faces are its claims</p>
+  <p class="facet" id="facet" aria-live="polite">0 claims passed, self-checked · 0 failed and kept · 3 sealed, waiting · point at a face</p>
 </header>
+
+<section class="pad" id="what">
+  <div class="wrap">
+    <p class="kline reveal">What it is</p>
+    <h2 class="claim reveal">A report tells you where the locks are. <b>This also opens the pull request.</b></h2>
+    <p class="lede reveal">It reads your repositories for the cryptography a quantum computer breaks, and for certificate chains Chrome is about to stop trusting.</p>
+    <p class="lede reveal">Where a change can be made in code, it writes it, runs your tests, and opens a pull request only if they pass. A person merges every one.</p>
+    <div class="acts" style="margin-top:44px">
+      <div class="act reveal"><span class="num">FIND</span><h3>The locks, and the chain.</h3><p>RSA, elliptic curves and weak hashes in code, config, keys and certificates. For a certificate it opens the file and says whether it is a certificate authority holding a P-256 key, which is what Chrome's rule is about.</p></div>
+      <div class="act reveal"><span class="num">MIGRATE</span><h3>A tested pull request.</h3><p>Key agreement moves to a hybrid post-quantum group through a small layer left in your repository, so the next change is one file. Tests before and after. If they break, nothing is opened.</p></div>
+      <div class="act reveal"><span class="num">VERIFY</span><h3>No silent fallback.</h3><p>It runs real handshakes. A client offering only the old group must be refused. It tells a correct migration from one that looks hybrid and still lets the old lock back in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="deadline">
+  <div class="wrap">
+    <p class="kline reveal">The deadline</p>
+    <h2 class="claim reveal">15 March 2027: <b>Chrome plans to stop trusting P-256 certificate authority keys.</b></h2>
+    <p class="lede reveal">Chrome says it intends to reject a certificate whose chain relies on a certificate authority with an ECDSA P-256 key. About a quarter of unexpired certificates it trusts were in that position on 2 December 2026.</p>
+    <p class="lede reveal">A site's own P-256 key is not named. The fix is a new certificate from another authority, not a code change.</p>
+    <p class="lede reveal">Sources, read on 9 December 2026: <a class="src" href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google's announcement, 3 December 2026 ↗</a> and <a class="src" href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">the Chrome Root Program's notice to certificate authorities, 4 December 2026 ↗</a>.</p>
+    <details class="honest reveal"><summary>Exactly what Google wrote, and what it did not</summary><div class="in">
+      <p><b>The announcement.</b> "As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1)." Sites whose certificates chain to such an authority "will need a new certificate to stay trusted by default in Chrome", and after that date Chrome "will display a full-page interstitial". It adds that operators should migrate their own server keys away from P-256 and adopt hybrid ML-KEM key agreement, X25519MLKEM768.</p>
+      <p><b>The notice to authorities</b> adds the detail. It says starting at 00:00:00 UTC on 15 March 2027 Chrome plans to block chains with a P-256 CA key in them, covering roots and subordinate authorities including cross-certificates; that it expects to enforce this in Chrome 164 and higher; that it applies "regardless of when they were issued or when they expire"; and that "a leaf certificate with a P-256 key will continue to work as long as no CA certificate in its chain uses P-256". On 2 December 2026 about 330 subordinate authority certificates and 3 roots used P-256 keys.</p>
+      <p><b>What is not promised.</b> The words are "intends" and "plans". Google also writes that it "may need to take further action", including "moving this date earlier", with less notice than usual. The current Chrome Root Program policy has no key-algorithm rule of its own yet; these two posts are the primary text today. Treat 15 March 2027 as the date to plan against, not as a guarantee.</p>
+      <p><b>What this page asserts.</b> Only what is quoted above, as read on 9 December 2026. Everything else about the deadline in the press is not relied on here.</p></div></details>
+  </div>
+</section>
 
 <section class="pad" id="result">
   <div class="wrap">
     <p class="kline reveal">The result</p>
-    <h2 class="claim reveal">One sealed run. <b>Every number re-derived here.</b></h2>
-    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. <span class="tag gd">sealing now</span></div></div></div>
+    <h2 class="claim reveal">Sealed runs. <b>Every number re-derived here.</b></h2>
+    <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. <span class="tag gd">sealing now</span></div></div><div class="stat reveal"><div class="n" style="font-size:clamp(18px,5.2cqi,38px)"><span class="wait">waiting</span></div><div class="lab">M1, the tested pull request on real repositories: the claim, its bar and its control are sealed and pushed. The run waits for its owner. <span class="tag gd">sealed · waiting for Simon's seal</span></div><a class="src" href="https://github.com/sjgant80-hub/pq-migrate/blob/main/CLAIMS.md">the sealed claim ↗</a></div></div>
   </div>
 </section>
 
 <section class="pad alt" id="claims">
   <div class="wrap">
     <p class="kline reveal">The claims, written down first</p>
-    <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
-    <div class="stack reveal" id="claimStack"><div class="srow gold"><div class="d">C1</div><div class="nm"><b>The run is whole</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div><div class="srow gold"><div class="d">C2</div><div class="nm"><b>It is right more often than it was</b><span>the run has not been made</span><span class="tag gd">sealing now</span></div></div></div>
+    <h2 class="claim reveal">The pass marks were fixed <b>before each run.</b></h2>
+    <div class="stack reveal" id="claimStack"><div class="srow gold"><div class="d">P1</div><div class="nm"><b>It finds the locks, P-256 certificate chains among them, better than the audit does</b><span>the run has not been made</span><span>Bar: on a blind corpus whose hashes were committed before any scan: cert-scan finds at least 85% of the planted P-256 certificate chains and RSA and elliptic-curve uses, and more of them than the audit as it stands; every certificate it finds gets the right deadline verdict (a CA with a P-256 key, or not). Control: not one line of GREEN primitives (SHA-256, AES-256 and the rest) is flagged</span><span class="tag gd">sealed · waiting for Simon's seal</span></div></div><div class="srow gold"><div class="d">M1</div><div class="nm"><b>It opens a tested migration pull request, and holds back one that breaks the tests</b><span>sealed and pushed; the run on real repositories waits for Simon&#39;s seal</span><span>Bar: on the repositories Simon names: each pull request opened builds, passes the repository&#39;s own tests before and after, and has swapped the primitive; none is merged by the tool. Control: a migration that breaks the repository&#39;s tests is held back and never opened, and the working tree is put back exactly</span><span class="tag gd">sealed · waiting for Simon's seal</span></div></div><div class="srow gold"><div class="d">V1</div><div class="nm"><b>It tells a correct migration from a subtly wrong one</b><span>the run has not been made</span><span>Bar: 3 correct migrations verify: a hybrid handshake succeeds, the tests still pass, no silent fallback. 4 subtly wrong ones (still fall back to P-256, leave the post-quantum half out of the key, or go on with one primitive when the other fails) are each caught by the check named before the run. Control: the unmigrated repository fails</span><span class="tag gd">sealed · waiting for Simon's seal</span></div></div></div>
+    <p class="lede reveal">Each claim names its control, the case that must come out the other way. A failed claim stays here, in red. M1 writes to repositories, so its run waits for Simon Gant to say go.</p>
+  </div>
+</section>
+
+<section class="pad" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Four steps. <b>No install.</b></h2>
+    <ol class="steps reveal">
+      <li><b>Press "Scan what is in the box"</b> below. It holds a three-certificate chain with a P-256 intermediate. See which certificate Chrome's rule reaches.</li>
+      <li><b>Paste your own</b>: a chain, an nginx or HAProxy config, or code. Nothing leaves your device, and it never prints your lines.</li>
+      <li><b>Press "Make the blind test again here".</b> Your browser rebuilds the corpus from its seed, checks it against hashes committed before any scan, and scores both scanners.</li>
+      <li><b>Open How it works, the blueprint and the brochure for your role.</b> The roll-out is in the brochure.</li>
+    </ol>
   </div>
 </section>
 
 <section class="pad proof" id="glass">
   <div class="wrap">
-    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
-    <p class="sub2 reveal">Your browser reads the recorded run and rules on every claim with the same gated code.</p>
-    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Do it yourself.</span></h2>
+    <p class="sub2 reveal">Everything below runs the same code the sealed runs used, in this tab.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Scan it in this tab</h3>
+      <label for="box" class="lab">A certificate chain, a config or some code</label>
+      <textarea id="box" rows="9" spellcheck="false" style="width:100%;background:#02070c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px;font:500 12px/1.4 var(--mono)"></textarea>
+      <div class="row"><button id="scan" class="btn primary" type="button">Scan what is in the box</button><button id="rejudge" class="btn ghost" type="button">Judge the claims again</button><button id="rerun" class="btn ghost" type="button">Make the blind test again here</button></div>
+      <p class="out" id="scanOut" aria-live="polite">Press a button. Nothing leaves your device.</p>
+      <p class="out" id="rejudgeOut" aria-live="polite">Judging again reads the recorded runs. Making the blind test again takes a few seconds.</p>
+    </div>
     <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
-      <p><b>One sealed run is one sealed run.</b> It says nothing about other inputs.</p>
-      <p><b>Nothing is claimed early.</b> A claim with no run behind it says "sealing now".</p>
+      <p><b>A text lens, not a network scanner.</b> cert-scan, the claim that is measured, reads files you give it. A separate small tool reads the chain a live site serves; its dated result is under How it works and is not one of the claims.</p>
+      <p><b>The blind test is one sealed run, AI-made.</b> The corpus came from a seeded generator written by a helper that never saw the scanner, and its labels are the generator's own. It shows recall on that corpus. It does not say what recall is on your code.</p>
+      <p><b>Migration covers key agreement only.</b> The recipes are Node TLS options and nginx, HAProxy and Apache curve settings. Signatures, certificates and every other shape are listed for a person, not changed.</p>
+      <p><b>No pull request can fix a certificate authority.</b> Only the authority can. The tool says so in the pull request and changes nothing for it.</p>
+      <p><b>Made-up repositories only.</b> M1 and V1 were built and run on repositories made for the test. M1's run on real repositories has not been made: it waits for Simon Gant.</p>
+      <p><b>Handshake checks need Node 25 and openssl.</b> The build makes V1 again on every change, and the tests run the M1 rehearsal. Neither runs in this tab.</p>
+      <p><b>The hybrid layer is not interoperable.</b> It is modelled on the X-Wing proposal and built on Node's own cryptography. It is for the program's own key establishment. TLS itself uses the platform's X25519MLKEM768.</p>
       <p><b>A failed claim stays.</b> It is kept on this page, in red.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Read the files. Change what can be changed. <b>Measure what changed.</b></h2>
+    <svg class="diagram reveal" viewBox="0 0 880 230" role="img" aria-label="Four boxes in a row: cert-scan reads files and certificates; migrate-pr applies a recipe, runs the repository's tests before and after; a pull request is opened only if they pass and a person merges it; migrate-verify runs real handshakes and checks for a silent fallback to the old group. Below, a dashed arrow from a failed test back to nothing opened.">
+      <g font-family="JetBrains Mono, monospace" font-size="12" fill="#c9d6e2">
+        <g stroke="#1a2c3f" fill="#06111b"><rect x="10" y="40" width="190" height="70" rx="10"/><rect x="236" y="40" width="190" height="70" rx="10"/><rect x="462" y="40" width="190" height="70" rx="10" stroke="#ffcf6a"/><rect x="688" y="40" width="182" height="70" rx="10"/></g>
+        <g text-anchor="middle"><text x="105" y="68">cert-scan</text><text x="105" y="88" fill="#7d93a8">files · keys · certificates</text><text x="331" y="68">migrate-pr</text><text x="331" y="88" fill="#7d93a8">recipe · tests before, after</text><text x="557" y="68" fill="#ffcf6a">pull request</text><text x="557" y="88" fill="#7d93a8">a person merges it</text><text x="779" y="68">migrate-verify</text><text x="779" y="88" fill="#7d93a8">handshakes · no fallback</text></g>
+        <g stroke="#49e8c8" fill="none" stroke-width="1.5"><path d="M200 75 H236"/><path d="M426 75 H462"/><path d="M652 75 H688"/></g>
+        <path d="M331 114 C331 190 331 190 331 190" stroke="#ff6b6b" fill="none" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="345" y="170" fill="#ff6b6b">tests fail after the change: the branch is dropped, the tree put back,</text><text x="345" y="188" fill="#ff6b6b">nothing is opened</text>
+        <text x="10" y="22" fill="#7d93a8">what each step hands the next: findings, a patch, a pull request, a verdict</text>
+      </g>
+    </svg>
+    <div class="acts" style="margin-top:36px">
+      <div class="act reveal"><span class="num">1 · FIND</span><h3>Open the certificate.</h3><p>A certificate is read byte by byte: which key it holds, and whether it is a certificate authority. That is the difference between a chain Chrome rejects and one it keeps.</p></div>
+      <div class="act reveal"><span class="num">2 · MIGRATE</span><h3>Change, test, then open.</h3><p>A recipe rewrites a setting to the layer's hybrid groups. Your tests run before and after. Only a pass, with the old setting gone, becomes a pull request.</p></div>
+      <div class="act reveal"><span class="num">3 · VERIFY</span><h3>Measure, don't grep.</h3><p>A client that offers only the old group is sent at the migrated server. If it gets in, the migration is wrong, whatever the text says.</p></div>
+    </div>
+    <details class="honest reveal"><summary>Traced from a real run: the chains some real sites serve today</summary><div class="in" id="liveTrace"><p><b>Read on 2026-12-09.</b> 50 of 50 well-known sites answered, and <b>8</b> of them send a certificate authority with a P-256 key in the chain. Chrome's rule is about the chain Chrome builds to a root it trusts, which can differ from the one a server sends, so this is where to look and not a verdict. chains as served on the day named; the root is not sent, so a P-256 root is not seen.</p><table><tr><th>Site</th><th>Site key</th><th>Authorities in the chain sent</th><th>P-256 authority sent</th></tr><tr><td>www.google.com</td><td>ECDSA P-256</td><td>ECDSA P-256, ECDSA P-384, RSA 2048</td><td><span class="cross">yes</span></td></tr><tr><td>www.youtube.com</td><td>ECDSA P-256</td><td>ECDSA P-256, ECDSA P-384, RSA 2048</td><td><span class="cross">yes</span></td></tr><tr><td>github.com</td><td>ECDSA P-256</td><td>ECDSA P-256, ECDSA P-384, ECDSA P-384</td><td><span class="cross">yes</span></td></tr><tr><td>www.cloudflare.com</td><td>ECDSA P-256</td><td>ECDSA P-256, ECDSA P-384, RSA 2048</td><td><span class="cross">yes</span></td></tr><tr><td>www.microsoft.com</td><td>RSA 2048</td><td>RSA 4096, RSA 4096, RSA 2048</td><td>no</td></tr><tr><td>www.amazon.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.apple.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>en.wikipedia.org</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384, ECDSA P-384, RSA 4096</td><td>no</td></tr><tr><td>www.mozilla.org</td><td>RSA 2048</td><td>RSA 2048, RSA 4096, RSA 4096</td><td>no</td></tr><tr><td>www.anthropic.com</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384, ECDSA P-384, RSA 4096</td><td>no</td></tr><tr><td>stripe.com</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384, ECDSA P-384</td><td>no</td></tr><tr><td>www.paypal.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.bbc.co.uk</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384, RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.gov.uk</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.nhs.uk</td><td>ECDSA P-256</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.lloydsbank.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.barclays.co.uk</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.hsbc.co.uk</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.ft.com</td><td>ECDSA P-256</td><td>ECDSA P-256, ECDSA P-384, RSA 2048</td><td><span class="cross">yes</span></td></tr><tr><td>www.theguardian.com</td><td>RSA 2048</td><td>RSA 4096, RSA 4096, RSA 2048</td><td>no</td></tr><tr><td>www.reddit.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.netflix.com</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384</td><td>no</td></tr><tr><td>nginx.org</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384, ECDSA P-384, RSA 4096</td><td>no</td></tr><tr><td>letsencrypt.org</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384, ECDSA P-384, RSA 4096</td><td>no</td></tr><tr><td>www.digicert.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>sectigo.com</td><td>RSA 4096</td><td>RSA 3072, RSA 4096, RSA 4096</td><td>no</td></tr><tr><td>www.shopify.com</td><td>ECDSA P-256</td><td>ECDSA P-256, ECDSA P-384, RSA 2048</td><td><span class="cross">yes</span></td></tr><tr><td>www.atlassian.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>slack.com</td><td>RSA 2048</td><td>RSA 2048, RSA 4096, RSA 4096</td><td>no</td></tr><tr><td>zoom.us</td><td>RSA 2048</td><td>RSA 2048, RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.salesforce.com</td><td>ECDSA P-256</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.ibm.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.oracle.com</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384</td><td>no</td></tr><tr><td>www.linkedin.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>x.com</td><td>RSA 2048</td><td>RSA 2048, RSA 4096, RSA 4096</td><td>no</td></tr><tr><td>www.facebook.com</td><td>ECDSA P-256</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.instagram.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.spotify.com</td><td>RSA 2048</td><td>RSA 2048, RSA 4096, RSA 4096</td><td>no</td></tr><tr><td>www.dropbox.com</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384, ECDSA P-384</td><td>no</td></tr><tr><td>www.npmjs.com</td><td>ECDSA P-256</td><td>ECDSA P-256, ECDSA P-384, RSA 2048</td><td><span class="cross">yes</span></td></tr><tr><td>pypi.org</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.docker.com</td><td>RSA 2048</td><td>RSA 2048, RSA 4096, RSA 4096</td><td>no</td></tr><tr><td>kubernetes.io</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384, ECDSA P-384, RSA 4096</td><td>no</td></tr><tr><td>www.python.org</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>nodejs.org</td><td>ECDSA P-256</td><td>ECDSA P-256, ECDSA P-384, RSA 2048</td><td><span class="cross">yes</span></td></tr><tr><td>go.dev</td><td>RSA 2048</td><td>RSA 2048, RSA 4096, RSA 2048</td><td>no</td></tr><tr><td>www.rust-lang.org</td><td>RSA 2048</td><td>RSA 2048, RSA 4096, RSA 4096</td><td>no</td></tr><tr><td>fastly.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048</td><td>no</td></tr><tr><td>www.akamai.com</td><td>ECDSA P-256</td><td>ECDSA P-384, ECDSA P-384</td><td>no</td></tr><tr><td>aws.amazon.com</td><td>RSA 2048</td><td>RSA 2048, RSA 2048, RSA 2048</td><td>no</td></tr></table><p>The root is not sent by a server, so a P-256 root is not seen here. This under-counts. It is an observation on one day, not a claim.</p></div></details>
+    <details class="honest reveal"><summary>Traced from a real run: the verifier on a right migration and a wrong one</summary><div class="in" id="trace"><p>V1 has no recorded run yet. It is sealed and pending.</p></div></details>
+    <details class="honest reveal"><summary>Traced from a real run: the migration engine on made-up repositories</summary><div class="in" id="rehearsal">The rehearsal is not on file.</div></details>
+    <details class="honest reveal"><summary>Words used on this page</summary><div class="in">
+      <table><tr><th>Word</th><th>What it means here</th></tr>
+      <tr><td>Hybrid</td><td>Two locks at once: a classical one (X25519) and a post-quantum one (ML-KEM-768). The secret is made from both, so it holds if either holds.</td></tr>
+      <tr><td>X25519MLKEM768</td><td>The name of that hybrid in TLS. Chrome, Node and OpenSSL 3.5 offer it by default.</td></tr>
+      <tr><td>P-256</td><td>A common elliptic curve (also called prime256v1 or secp256r1). A quantum computer breaks it.</td></tr>
+      <tr><td>Certificate authority (CA)</td><td>The body that signs site certificates. Its certificate sits in the chain a browser checks.</td></tr>
+      <tr><td>Chain</td><td>A site certificate, the authorities that vouch for it, and a root the browser already trusts.</td></tr>
+      <tr><td>Agility layer</td><td>One small folder (pq-agility) that says which key agreement the program uses. The next upgrade is an edit to suite.json.</td></tr>
+      <tr><td>Silent fallback</td><td>A migration that looks done but still lets the old primitive in: a P-256 client still connects, or one half of the hybrid is dropped.</td></tr>
+      <tr><td>Recipe</td><td>One rewrite the migrator knows how to make, with a line it must change and a line it must leave alone.</td></tr>
+      <tr><td>Mutation gate</td><td>Every operator in the code is flipped, one at a time. The tests must notice each flip.</td></tr>
+      <tr><td>Blind corpus</td><td>Test files made by a generator the scanner's author never saw, with hashes committed before the scan.</td></tr></table></div></details>
+    <details class="honest reveal"><summary>The same thing in plain steps</summary><div class="in">
+      <ol><li>Point cert-scan at a folder. It lists, for each file, line numbers and a family: P-256 authority, P-256 site certificate, RSA, another curve, or a weak hash. It never prints the line.</li>
+      <li>Hand a repository to migrate-pr. It looks for the settings it has a recipe for, runs your tests, writes the change on a new branch, runs them again, and checks the old setting is gone.</li>
+      <li>If anything fails, it deletes the branch, puts every file back as it was, and opens nothing. If everything passes, it pushes the branch and asks a person to review a pull request.</li>
+      <li>Hand the merged repository to migrate-verify. It starts your server, connects with three different clients, and reads what actually happened.</li></ol></div></details>
+  </div>
+</section>
+
+<section class="pad" id="blueprint">
+  <div class="wrap">
+    <p class="kline reveal">The blueprint</p>
+    <h2 class="claim reveal">Reuse what is proven. <b>Build only the three deltas.</b></h2>
+    <div class="wins" id="gates">
+      <div class="win reveal"><div class="n"><span data-bind="gateKilled">404</span> of <span data-bind="gateTotal">404</span></div><div class="lab">mutants killed across <span data-bind="gateFiles">9</span> gated files: every operator flipped, every flip noticed. Nothing baselined.</div></div>
+    </div>
+    <details class="honest reveal"><summary>The blueprint, organ by organ</summary><div class="in">
+      <h3>Reused, not rewritten</h3>
+      <ul><li><b>The quantum audit</b> (sjgant80-hub/quantum-exposure, commit ae38abc), byte for byte in <code>vendor/organs/quantum-exposure</code>. It is the scanner cert-scan is measured against. Its own blind test still has one failed claim, kept in red there.</li>
+      <li><b>The house standard</b>: the page kit, the seal, the mutation gate, the CI shape.</li></ul>
+      <h3>Built here, and gated by mutation</h3>
+      <ul><li><code>src/cert-scan.mjs</code>: a DER reader for certificates, keys and requests, a line scanner with a counter-example for every rule, and the chain verdict.</li>
+      <li><code>src/migrate-pr.mjs</code>: four recipes, the plan, the pull request text, and the one rule that matters: nothing is opened unless the repository's own tests pass before and after. It has no merge function.</li>
+      <li><code>src/migrate-verify.mjs</code> with <code>src/probe.mjs</code>: the verdict, and the instrument that takes the measurements.</li>
+      <li><code>layer/index.mjs</code>: the agility layer a migration installs. X25519 and ML-KEM-768 or ML-KEM-1024, made into one secret that depends on both; it fails closed on a broken key. Flipping from 768 to 1024 is a one-line change to <code>suite.json</code>.</li>
+      <li><code>src/synth.mjs</code>, <code>src/run.mjs</code>, <code>src/claims.mjs</code>: the made-up repositories, the scoring rule, the verdicts.</li></ul>
+      <h3>Not mutation-gated, and said so</h3>
+      <p>Three thin files talk to the disk, git, openssl and a child process: <code>hands.mjs</code>, <code>testcert.mjs</code> and <code>probe-run.mjs</code>. They decide nothing, and a test runs them end to end on real repositories in a temporary folder.</p>
+      <h3>How a claim is kept honest</h3>
+      <p>A claim and its bar are written in CLAIMS.md and sealed with the code, in a commit pushed before the run. The run records the seal's hash. The blind corpus's hashes were committed before any scan. CI makes each run again and compares it byte for byte.</p>
+      <h3>One thing the brief named that is not there</h3>
+      <p>The hybrid kit the brief pointed to in the house standard (a post-quantum test and a vendoring script) was never committed. The layer here is built on Node's own cryptography instead, and says so.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="brochure">
+  <div class="wrap">
+    <p class="kline reveal">For the people who sign it off</p>
+    <h2 class="claim reveal">What it does for <b>your business.</b></h2>
+    <div class="acts">
+      <div class="act reveal"><span class="num">CISO</span><h3>A list you can act on, with a date on it.</h3><p>Every legacy lock by file and line, certificates opened rather than guessed at, and the ones Chrome's rule reaches called out. A migration comes with evidence, not a promise.</p></div>
+      <div class="act reveal"><span class="num">CTO</span><h3>The next upgrade is a config change.</h3><p>The migration leaves a small layer behind. Moving to a larger post-quantum parameter set later is one edit, with the same verifier to check it.</p></div>
+      <div class="act reveal"><span class="num">PLATFORM TEAM</span><h3>Pull requests you can review.</h3><p>One branch, a plain description, tests green before and after, and a list of what it did not touch. You merge. Nothing runs against production.</p></div>
+    </div>
+    <details class="honest reveal"><summary>The brochure: every role, the deadline, roll-out, security, risks and the case for the board</summary><div class="in">
+      <h3>What it does, in one paragraph</h3>
+      <p>It reads repositories, configuration, keys and certificates for the cryptography a quantum computer breaks (RSA, elliptic curves, SHA-1, MD5, weak ciphers and protocols), and opens certificates to find P-256 certificate authorities. For the settings it has a recipe for it writes the change to a hybrid post-quantum key agreement, proves your tests still pass, and opens a pull request. It then checks, by real handshakes, that the old primitive can no longer get in.</p>
+      <h3>Benefit by role</h3>
+      <ul><li><b>CISO:</b> a defensible inventory with line numbers and a deadline; a verifier that distinguishes "looks migrated" from "is migrated"; nothing leaves your network.</li>
+      <li><b>CTO:</b> a migration path that is code review, not a project; a layer that makes the next change small; open source you can read.</li>
+      <li><b>Platform and infrastructure team:</b> small pull requests with your own tests as the gate; a rehearsal on made-up repositories you can run first; a clear list of what needs a person.</li>
+      <li><b>Board:</b> a dated external deadline with a named source, a way to show progress that does not depend on anyone's say-so, and no change merged without a human.</li></ul>
+      <h3>The deadline, and what a team must do about it</h3>
+      <ul><li><b>Find out first.</b> Chain files and configs: run cert-scan. Live sites: the chain a host serves can be read with a handshake (<code>tools/live-chains.mjs</code>); a root is not sent, so a P-256 root is not seen that way.</li>
+      <li><b>If a certificate authority in your chain is P-256, only that authority can fix it.</b> Ask it, or your hosting provider, for a certificate from a chain with no P-256 CA key. Google's notice tells authorities to move now: a 90-day certificate issued from a P-256 authority on or after 15 December 2026 is still valid on 15 March 2027 and will stop working in Chrome before it expires.</li>
+      <li><b>A site's own P-256 key is not named by the rule</b> and keeps working for now. Google still encourages moving it, and adopting the hybrid key agreement; that part is code, and is what the migration does.</li></ul>
+      <h3>What the migration changes, exactly</h3>
+      <table><tr><th>Where</th><th>Before</th><th>After</th></tr>
+      <tr><td>Node tls and https options</td><td><code>ecdhCurve: 'prime256v1'</code> (or another classical name)</td><td><code>ecdhCurve: pq.tlsGroups()</code>, which reads <code>pq-agility/suite.json</code>: hybrid first, X25519 behind it with an end date</td></tr>
+      <tr><td>nginx</td><td><code>ssl_ecdh_curve prime256v1;</code></td><td>the suite's groups</td></tr>
+      <tr><td>HAProxy</td><td><code>ssl-default-bind-curves P-256:P-384</code></td><td>the suite's groups</td></tr>
+      <tr><td>Apache</td><td><code>SSLOpenSSLConfCmd Curves prime256v1</code></td><td>the suite's groups</td></tr></table>
+      <p>Anything else it finds goes in the pull request under "Left for a person". It never guesses.</p>
+      <h3>Roll-out</h3>
+      <ol><li><b>Read only.</b> Run cert-scan over your repositories. Nothing is written.</li>
+      <li><b>Rehearse.</b> Run the engine on the made-up repositories in this repository. See it open some and hold some back.</li>
+      <li><b>One repository.</b> Pick a low-risk one with good tests. Review the pull request as you would any other.</li>
+      <li><b>Test your oldest clients</b> against the branch. A client that speaks only P-256 will be refused: that is the aim, and the risk.</li>
+      <li><b>Merge, then verify.</b> Run the verifier on the merged repository. Keep its record.</li>
+      <li><b>Widen.</b> Repeat. Run cert-scan again; what is left is for a person, and the report says so.</li></ol>
+      <h3>Security and data protection</h3>
+      <ul><li>It runs on your machine or in your CI. It reads files and writes a branch. It sends nothing anywhere; the only network step is opening the pull request with your own GitHub login, and only a person you name can start that.</li>
+      <li>A finding is a file, a line number and a family, never the line itself, so a report cannot republish a secret.</li>
+      <li>The layer uses Node's own OpenSSL: no download, no new dependency. Its keys and secrets stay in memory.</li>
+      <li>Every sealed result can be made again from the seal by anyone. The page re-derives P1 in your browser; CI re-makes P1 and V1 on every push.</li></ul>
+      <h3>Fit, scale and failure modes</h3>
+      <ul><li>Reading is linear in the size of the files. The migration runs your tests twice per repository, so the cost is your test time.</li>
+      <li>If a test breaks, nothing is opened and the tree is restored byte for byte. If your tests already fail, it refuses to start, because a failure after could not be told from the one before.</li>
+      <li>If the branch cannot be pushed, or the old setting is still there afterwards, it drops the branch and says why.</li></ul>
+      <h3>Support and ownership</h3>
+      <p>MIT licence, holder Simon Gant. Supplied by AI Native Solutions, which supports it. The price, service terms and data-processing terms are agreed per deployment; none is quoted here. Source, claims and every receipt are in the public repository linked in the footer.</p>
+      <h3>What you do today, and what this is not</h3>
+      <ul><li><b>Search for the names.</b> Finds the words, not the certificates, and cannot tell a certificate authority from a site key.</li>
+      <li><b>A discovery report.</b> Tells you where to look; someone still writes and tests every change. This opens the change.</li>
+      <li><b>Not a certificate service.</b> It cannot issue or replace a certificate. It is not a post-quantum certificate: the public web has none to deploy yet, and Google's own plan for that is Merkle Tree Certificates.</li>
+      <li><b>Not an audit of your whole estate.</b> It reads what it is pointed at.</li></ul>
+      <h3>Risks, answered straight</h3>
+      <ul><li><b>Will it break my clients?</b> A client that speaks only the old group will be refused after the migration. That is deliberate, and it is the main thing to test.</li>
+      <li><b>How good is the finding?</b> On one AI-made blind corpus, the number on this page. On your code it will differ, and it misses shapes it has no rule for. The result of this build's own blind test is shown in red or green above, not described here.</li>
+      <li><b>Can it be wrong in a pull request?</b> Yes. That is why tests run first and a person reviews. It has no recipe for most code, and says so rather than guess.</li>
+      <li><b>Is the hybrid layer standard?</b> It is built on standard parts (X25519 and ML-KEM-768 from FIPS 203) and modelled on a draft combiner. It is not interoperable with other libraries, and has had no independent audit. Use TLS's own X25519MLKEM768 for connections.</li>
+      <li><b>Has it run on real repositories?</b> Not yet. M1's run on real repositories waits for its owner to say go. Until then it is shown only on made-up ones.</li>
+      <li><b>What if Google moves the date?</b> Google says it may, with less notice. The scan is the same either way.</li></ul>
+      <h3>The case for the board</h3>
+      <p>There is a dated, public, external deadline. The first step costs nothing but a read. The change is a reviewable pull request with the team's own tests as the gate, nothing merges without a person, and every claim on this page can be checked or re-made by someone who does not trust us.</p></div></details>
   </div>
 </section>
 
 <footer>
   <div class="wrap frow">
-    <div><div class="brand">Automated Post-Quantum Migration</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div><div class="brand">Automated Post-Quantum Migration</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a> · <a href="https://github.com/sjgant80-hub/pq-migrate">the repository</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
     <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
   </div>
 </footer>
@@ -481,74 +684,569 @@ function bindScroll(crystal, base) {
 return { reveal, light, count, bindScroll };
 })();
 
+// src/cert-scan.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CERTSCAN = (() => {
+// cert-scan.mjs — the P-256 and certificate-chain lens. Reads a file as text and says where a lock a quantum computer
+// breaks is held, with extra care for certificates: it opens the certificate (DER), says which key it holds, and says
+// whether the certificate is a certificate authority, because that is what Chrome's 15 March 2027 rule turns on.
+//
+//   scanText(path, text)     → [{ path, line, family, id, via, deadline }]   one finding per (line, family), never the raw line
+//   scanFiles(files)         → the findings of { path: text }, in path then line order
+//   parseCert(bytes)         → { key, ca, hasBasicConstraints, issuer, subject } | null     the certificate's own facts
+//   chains(findings)         → per file: the certificates found, and whether the file's chain trips the deadline
+//   DEADLINE                 → what Chrome said, who said it, and what it does not say
+//   RULES                    → the line rules, each with a line it must find and a line it must leave alone
+//
+// Families: p256-ca-cert (a certificate authority holding a P-256 key: the deadline), p256-leaf-cert (a site
+// certificate with a P-256 key: not touched by the deadline, still breakable), rsa-cert, ecc-cert; and, for everything
+// that is not a certificate: p256, rsa, ecc, legacy. A SAFE primitive (SHA-256, AES-256, a post-quantum hybrid) has no
+// rule, so it is never flagged. Pure and total: any text in, findings out, never a throw. No imports: runs in a page.
+
+const DEADLINE = Object.freeze({
+  date: '2027-03-15',
+  rule: 'Chrome intends to stop trusting certificate authority keys that use ECDSA P-256 (secp256r1)',
+  scope: 'a CA certificate (root or subordinate) with a P-256 key anywhere in the chain; a site certificate with a P-256 key is not affected at this time',
+  announced: '2026-12-03',
+});
+
+const FAMILY_LIST = Object.freeze(['p256-ca-cert', 'p256-leaf-cert', 'rsa-cert', 'ecc-cert', 'p256', 'rsa', 'ecc', 'legacy']);
+
+// ---------- DER, read so that anything missing is simply absent ----------
+/** tlv(b, o, end) → the tag-length-value at offset o inside [o, end) as { tag, start, end }, or null when it does not fit */
+function tlv(b, o, end) {
+  if (o + 2 > end) return null;
+  let len = b[o + 1], p = o + 2;
+  if (len >= 128) {
+    const n = len - 128;
+    if (n < 1 || n > 4 || p + n > end) return null;
+    len = 0;
+    for (let i = 0; i < n; i++) len = len * 256 + b[p + i];
+    p += n;
+  }
+  return p + len > end ? null : { tag: b[o], start: p, end: p + len };
+}
+/** kids(b, node) → the nodes inside node, or [] when node is missing or does not parse cleanly */
+function kids(b, n) {
+  const out = [];
+  const end = n ? n.end : 0;
+  for (let o = n ? n.start : 0; o < end;) {
+    const t = tlv(b, o, end);
+    if (t === null) return [];
+    out.push(t);
+    o = t.end;
+  }
+  return out;
+}
+/** seq(b, node) → the children of node when it is a SEQUENCE, else [] */
+const seq = (b, n) => (n && n.tag === 0x30 ? kids(b, n) : []);
+/** oid(b, node) → '1.2.840.10045.3.1.7' for an OBJECT IDENTIFIER node, else null */
+function oid(b, n) {
+  if (!n || n.tag !== 6 || n.end === n.start) return null;
+  const parts = [];
+  let v = 0;
+  for (let i = n.start; i < n.end; i++) {
+    v = v * 128 + (b[i] & 127);
+    if ((b[i] & 128) === 0) { parts.push(v); v = 0; }
+  }
+  // the first byte holds the first two arcs: 40 * first + second, with the first arc at most 2
+  const arc = Math.min(Math.floor(parts[0] / 40), 2);
+  return [arc, parts[0] - 40 * arc].concat(parts.slice(1)).join('.');
+}
+/** intBits(b, node) → the size in bits of an INTEGER node, leading zero bytes not counted */
+function intBits(b, n) {
+  let s = n.start;
+  while (s < n.end - 1 && b[s] === 0) s++;
+  return n.end === n.start ? 0 : (n.end - s - 1) * 8 + (32 - Math.clz32(b[s]));
+}
+
+const KEYS = Object.freeze({
+  '1.2.840.10045.2.1': 'ec', '1.2.840.113549.1.1.1': 'rsa', '1.2.840.113549.1.1.10': 'rsa', '1.2.840.10040.4.1': 'dsa',
+  '1.3.101.112': 'ed25519', '1.3.101.113': 'ed448', '1.3.101.110': 'x25519', '1.3.101.111': 'x448',
+});
+const CURVES = Object.freeze({ '1.2.840.10045.3.1.7': 'p256', '1.3.132.0.34': 'p384', '1.3.132.0.35': 'p521', '1.3.132.0.10': 'secp256k1' });
+
+// an AlgorithmIdentifier { oid, params }: { type, curve, bits: 0 } or null when it names no key type we know
+function algKey(b, alg) {
+  const [algId, params] = seq(b, alg || null);
+  const type = KEYS[oid(b, algId)];
+  return type === undefined ? null : { type, curve: type === 'ec' ? CURVES[oid(b, params)] || 'other' : null, bits: 0 };
+}
+// a SubjectPublicKeyInfo { AlgorithmIdentifier, BIT STRING }; an RSA key is opened for its size
+function spkiKey(b, n) {
+  const [alg, key] = seq(b, n);
+  const k = algKey(b, alg);
+  if (k === null || k.type !== 'rsa') return k;
+  const [modulus] = seq(b, key && key.tag === 3 ? tlv(b, key.start + 1, key.end) : null);
+  return { ...k, bits: modulus && modulus.tag === 2 ? intBits(b, modulus) : 0 };
+}
+const publicKeyOf = (b) => spkiKey(b, tlv(b, 0, b.length));
+// a PKCS#10 request { info { version, subject, spki, ... }, ... }
+const csrKey = (b) => spkiKey(b, seq(b, seq(b, tlv(b, 0, b.length))[0])[2]);
+// a PKCS#8 private key { version, AlgorithmIdentifier, key }
+const pkcs8Key = (b) => algKey(b, seq(b, tlv(b, 0, b.length))[1]);
+// a SEC1 'EC PRIVATE KEY' { version, privateKey, [0] curve oid, [1] public key }
+function sec1Key(b) {
+  const params = seq(b, tlv(b, 0, b.length)).find((p) => p.tag === 0xa0);
+  return { type: 'ec', curve: CURVES[oid(b, params ? tlv(b, params.start, params.end) : null)] || 'other', bits: 0 };
+}
+
+/** parseCert(bytes) → the certificate's key and whether it is a certificate authority; null if it cannot be read */
+function parseCert(b) {
+  if (!(b instanceof Uint8Array)) return null;
+  const tbs = seq(b, seq(b, tlv(b, 0, b.length))[0] || null);
+  // [version], serial, signature, issuer, validity, subject, spki, ...
+  const [, , issuer, , subject, spki] = tbs.slice((tbs[0] || {}).tag === 0xa0 ? 1 : 0);
+  const key = spkiKey(b, spki || null);
+  if (key === null) return null;
+  let ca = false, hasBasicConstraints = false;
+  const [list] = kids(b, tbs.find((t) => t.tag === 0xa3) || null);
+  for (const e of seq(b, list || null)) {
+    const [id, ...rest] = seq(b, e);
+    if (oid(b, id) !== '2.5.29.19') continue;
+    hasBasicConstraints = true;
+    const value = rest[rest.length - 1];
+    const [flag] = seq(b, value && value.tag === 4 ? tlv(b, value.start, value.end) : null);
+    ca = !!flag && flag.tag === 1 && b[flag.start] !== 0;
+  }
+  return { key, ca, hasBasicConstraints, issuer: b.slice(issuer.start, issuer.end), subject: b.slice(subject.start, subject.end) };
+}
+
+// ---------- base64, PEM ----------
+/** fromBase64(text) → the bytes, or null when it is not base64 (padding optional, white space ignored) */
+function fromBase64(s) {
+  const clean = String(s).replace(/\s+/g, '');
+  if (clean.length === 0) return null;
+  try { return Uint8Array.from(atob(clean), (c) => c.charCodeAt(0)); } catch { return null; }
+}
+/** u32(b, o) → the big-endian unsigned integer at o, or -1 when it is not all there */
+function u32(b, o) {
+  const v = b[o] * 16777216 + b[o + 1] * 65536 + b[o + 2] * 256 + b[o + 3];
+  return v >= 0 ? v : -1;
+}
+const ascii = (b, s, e) => new TextDecoder('latin1').decode(b.subarray(s, e));
+const MAGIC = 'openssh-key-v1\0';
+// the key type an OpenSSH private key file names in the clear: 'ecdsa-sha2-nistp256', 'ssh-rsa', ...
+function opensshType(b) {
+  if (ascii(b, 0, MAGIC.length) !== MAGIC) return null;
+  let o = MAGIC.length;
+  // cipher, kdf and kdf options, each a length and that many bytes
+  for (let i = 0; i < 3; i++) {
+    const n = u32(b, o);
+    if (n < 0) return null;
+    o += 4 + n;
+  }
+  // one key; then its public blob's length, then the blob, which starts with the type's length and the type
+  if (u32(b, o) !== 1) return null;
+  const n = u32(b, o + 8);
+  const end = o + 12 + n;
+  return n < 0 || end > b.length ? null : ascii(b, o + 12, end);
+}
+const SSH_TYPES = Object.freeze({
+  'ecdsa-sha2-nistp256': 'p256', 'ecdsa-sha2-nistp384': 'ecc', 'ecdsa-sha2-nistp521': 'ecc', 'ssh-rsa': 'rsa', 'ssh-ed25519': 'ecc', 'ssh-dss': 'legacy',
+});
+
+// the family a bare key makes (anything that is not a certificate); null when the key could not be read
+function keyFamily(k) {
+  if (k === null) return null;
+  if (k.type === 'rsa') return 'rsa';
+  if (k.type === 'ec') return k.curve === 'p256' ? 'p256' : 'ecc';
+  return k.type === 'dsa' ? 'legacy' : 'ecc';
+}
+const KEY_WORDS = Object.freeze({ p256: 'a P-256 key', rsa: 'an RSA key', ecc: 'an elliptic-curve key', legacy: 'a DSA key' });
+const request = (b) => keyFamily(csrKey(b));
+const BLOCKS = Object.freeze({
+  'RSA PRIVATE KEY': () => 'rsa', 'RSA PUBLIC KEY': () => 'rsa', 'DSA PRIVATE KEY': () => 'legacy',
+  'EC PRIVATE KEY': (b) => keyFamily(sec1Key(b)), 'PRIVATE KEY': (b) => keyFamily(pkcs8Key(b)), 'PUBLIC KEY': (b) => keyFamily(publicKeyOf(b)),
+  'CERTIFICATE REQUEST': request, 'NEW CERTIFICATE REQUEST': request,
+  'EC PARAMETERS': (b) => { const name = oid(b, tlv(b, 0, b.length)); return name === null ? null : CURVES[name] === 'p256' ? 'p256' : 'ecc'; },
+  'OPENSSH PRIVATE KEY': (b) => SSH_TYPES[opensshType(b)] || null,
+});
+const CERTS = Object.freeze(['CERTIFICATE', 'X509 CERTIFICATE', 'TRUSTED CERTIFICATE']);
+const PEM_BEGIN = /^\s*-----BEGIN ([A-Z0-9 ]+)-----\s*$/;
+const PEM_END = /^\s*-----END /;
+
+/** pemBlocks(lines) → every PEM block: { type, line (1-based BEGIN line), body (base64), last (1-based END line) } */
+function pemBlocks(lines) {
+  const out = [];
+  let from = 0;
+  lines.forEach((ln, i) => {
+    const m = i < from ? null : PEM_BEGIN.exec(ln);
+    if (m === null) return;
+    let j = i + 1, body = '';
+    while (j < lines.length && !PEM_END.test(lines[j]) && !PEM_BEGIN.test(lines[j])) { body += lines[j].trim(); j++; }
+    // a block that ends on its END line owns that line; one that runs into another BEGIN, or the end of the file, does not
+    const ended = PEM_END.test(lines[j] ?? '');
+    out.push({ type: m[1], line: i + 1, body, last: ended ? j + 1 : j });
+    from = j + Number(ended);
+  });
+  return out;
+}
+
+const sameBytes = (x, y) => x.length === y.length && x.every((v, k) => v === y[k]);
+const idOf = (family, via) => family + ':' + via;
+function certFinding(path, line, c, issuesAnother) {
+  const ca = c.ca || issuesAnother;
+  const k = c.key;
+  const base = k.type === 'ec' && k.curve === 'p256' ? 'p256' : k.type === 'rsa' ? 'rsa' : 'ecc';
+  const family = base === 'p256' ? (ca ? 'p256-ca-cert' : 'p256-leaf-cert') : base + '-cert';
+  const what = base === 'p256' ? 'ECDSA P-256' : base === 'rsa' ? 'RSA ' + k.bits + '-bit' : k.type === 'ec' ? 'elliptic-curve (' + k.curve + ')' : k.type;
+  const via = what + (ca ? ' certificate authority certificate' : ' site certificate');
+  return { path, line, family, id: idOf(family, via), via, deadline: family === 'p256-ca-cert' };
+}
+
+// ---------- the line rules ----------
+// A rule names a family and the shape of a use. Each carries a line it must find and a line it must leave alone, and
+// the tests run every pair, so a rule that drifts is caught. Words are not uses: comments and prose never reach a rule.
+const R = (id, family, re, eg, no) => Object.freeze({ id, family, re, eg, no });
+const RULES = Object.freeze([
+  R('p256-name', 'p256', /(?<![A-Za-z0-9])(?:prime256v1|secp256r1|nistp256|ecdsa_secp256r1\w*|ecdsa-sha2-nistp256|ECDSA_P256\w*)(?![A-Za-z0-9])|(?<![A-Za-z0-9])P-256(?![A-Za-z0-9])|(?<![A-Za-z0-9])(?:Curve|nist|elliptic\.)?P256(?![A-Za-z0-9])/i,
+    ['openssl ecparam -name prime256v1 -genkey', 'ssl_ecdh_curve secp256r1;', 'curve := elliptic.P256()', '"crv": "P-256"', 'namedCurve: "P-256"', 'ec.SECP256R1()', 'ecdsa_curve = "P256"', 'HostKeyAlgorithms ecdsa-sha2-nistp256', 'ECCurve.NamedCurves.nistP256', 'ring::signature::ECDSA_P256_SHA256_ASN1', 'EC_KEY_new_by_curve_name(NID_X9_62_prime256v1)', 'use p256::ecdsa::SigningKey;', 'tls.CurveP256'],
+    ['hash = sha256(data)', 'cipher = "aes-256-gcm"', 'groups = X25519MLKEM768:X25519', 'SecP256r1MLKEM768 is a hybrid group name']),
+  R('p256-oid', 'p256', /\b1\.2\.840\.10045\.3\.1\.7\b/, ['curve oid 1.2.840.10045.3.1.7'], ['oid 1.2.840.10045.3.1.70']),
+  R('p256-es256', 'p256', /\bES256\b/, ['alg: "ES256"', 'jwt.sign(p, k, { algorithm: \'ES256\' })'], ['alg: "HS256"', 'ES2560']),
+  R('p256-certbot', 'p256', /--key-type[ =]ecdsa\b(?!.*--elliptic-curve[ =]secp(?:384|521))|--keylength[ =]ec-256\b|\bacme\.sh\b.*\bec-256\b/, ['certbot certonly --key-type ecdsa -d example.org', 'acme.sh --issue --keylength ec-256'], ['certbot certonly --key-type rsa', 'certbot --key-type ecdsa --elliptic-curve secp384r1']),
+  R('p256-sshkeygen', 'p256', /\bssh-keygen\b(?=.*-t ecdsa\b)(?!.*-b (?:384|521)\b)/, ['ssh-keygen -t ecdsa -f ~/.ssh/id', 'ssh-keygen -t ecdsa -b 256'], ['ssh-keygen -t ecdsa -b 384', 'ssh-keygen -t ed25519']),
+  R('p256-keysize', 'p256', /\b(?:ec_?key_?size|ecdsa_?(?:key_?)?size|ecdsaKeySize)\s*[:=]\s*["']?256\b/i, ['ecdsa_key_size = 256'], ['ecdsa_key_size = 384']),
+  R('ecc-curve', 'ecc', /(?<![A-Za-z0-9])(?:secp384r1|secp521r1|secp256k1|nistp384|nistp521|brainpoolP\d+r1|ecdsa-sha2-nistp(?:384|521)|ECDSA_P(?:384|521)\w*)(?![A-Za-z0-9])|(?<![A-Za-z0-9])P-?(?:384|521)(?![A-Za-z0-9])/i, ['ecparam -name secp384r1', 'curve: "P-384"', 'new EC("secp256k1")', 'elliptic.P521()', 'NID_secp384r1'], ['let p = 3845', 'prime256v1']),
+  R('ecc-ed', 'ecc', /(?<![A-Za-z0-9])(?:ed25519|ed448|Ed25519|Ed448|ED25519)(?![0-9])/, ['sign = crypto.sign(null, d, ed25519Key)', 'ssh-ed25519 AAAAC3', 'Ed25519PrivateKey.generate()'], ['red25519 value']),
+  R('ecc-x', 'ecc', /(?<![A-Za-z0-9])(?:x25519|x448|curve25519|curve448)(?![A-Za-z0-9])/i, ['crypto.generateKeyPair("x25519")', 'KexAlgorithms curve25519-sha256@libssh.org', 'kex = x448'], ['groups = X25519MLKEM768', 'ax25519', 'KexAlgorithms mlkem768x25519-sha256']),
+  R('ecc-generic', 'ecc', /\b(?:createECDH|ECDH(?!Curve)\w*|ECDSA\w*|EC_KEY\w*|EllipticCurve\w*|ec\.generate_private_key|ECParameterSpec|ECGenParameterSpec|EC(?:Private|Public)?Key|ES384|ES512)\b|\bSHA\d*with(?:ECDSA)\b|generateKeyPair(?:Sync)?\(\s*["']ec["']|getInstance\(\s*["']EC["']/i,
+    ['const e = crypto.createECDH(c)', 'KeyFactory.getInstance("ECDSA")', 'ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256', 'key = ec.generate_private_key()', 'using var k = ECDsa.Create();', 'Signature.getInstance("SHA256withECDSA")', 'generateKeyPairSync("ec", opts)', 'KeyPairGenerator.getInstance("EC")', 'ECPublicKey pub = (ECPublicKey) k;'], ['echo hello', 'secdh value', 'const ec = 5', 'ecdhCurve: pq.tlsGroups()', "ecdhCurve: 'X25519MLKEM768'"]),
+  R('rsa-name', 'rsa', /(?<![A-Za-z0-9])(?:RSA|rsa|Rsa)(?![a-z])|\bgenrsa\b|\bSHA\d*with(?:RSA|rsa)\b|\bsha\d*WithRSA\w*/, ['generateKeyPairSync("rsa", { modulusLength: 2048 })', 'ssh-rsa AAAAB3', 'key_type = "RSA"', 'Cipher.getInstance("RSA/ECB/OAEPPadding")', 'ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384', 'openssl genrsa -out k.pem 2048', 'rsa_keygen_bits: 3072', 'new RSACryptoServiceProvider()', 'Signature.getInstance("SHA256withRSA")', 'sigalg sha256WithRSAEncryption'], ['arsa value', 'rsapkg']),
+  R('rsa-jws', 'rsa', /\b(?:RS|PS)(?:256|384|512)\b/, ['alg: "RS256"', 'algorithms=["PS384"]'], ['alg: "HS256"', 'RS2560']),
+  R('legacy-md5', 'legacy', /(?<![A-Za-z0-9])(?:md5|MD5|Md5)(?:sum)?(?![A-Za-z0-9])/, ['crypto.createHash("md5")', 'hashlib.md5(data)', 'md5sum file', 'MessageDigest.getInstance("MD5")'], ['md5x value', 'smd5']),
+  R('legacy-sha1', 'legacy', /(?<![A-Za-z0-9])(?:sha1|SHA1|Sha1|sha-1|SHA-1)(?:sum)?(?![A-Za-z0-9])/, ['crypto.createHash("sha1")', 'hashlib.sha1()', 'sha1sum file', 'MessageDigest.getInstance("SHA-1")'], ['sha1x value', 'sha256(x)', 'SHA-256']),
+  R('legacy-sym', 'legacy', /\b(?:3DES|DES-EDE3\w*|DES3|DES-CBC\w*|des-ede3\w*|TripleDES\w*|RC4\w*|ARCFOUR)\b|(?<![A-Za-z0-9])DES(?![A-Za-z])/, ['cipher = "des-ede3-cbc"', 'Cipher.getInstance("DES/CBC/PKCS5Padding")', 'ssl_ciphers RC4-SHA', 'algo = "3DES"'], ['DESIGN notes', 'aes-256-gcm']),
+  R('legacy-tls', 'legacy', /\b(?:SSLv2|SSLv3|TLSv1(?![.\d])|TLSv1\.[01]\b|VersionTLS1[01]|TLS1_[01]_VERSION|PROTOCOL_TLSv1(?:_1)?|PROTOCOL_SSLv[23])\b/, ['ssl_protocols TLSv1 TLSv1.1;', 'MinVersion: tls.VersionTLS10', 'ssl.PROTOCOL_TLSv1', 'SSLv3 on'], ['ssl_protocols TLSv1.2 TLSv1.3;', 'minVersion: "TLSv1.3"']),
+]);
+const HYBRID = /\b(?:X25519MLKEM768|SecP256r1MLKEM768|SecP384r1MLKEM1024|MLKEM\d+)\b/;
+
+// cert-manager and friends: 'algorithm: ECDSA' on one line, 'size: 256' on the next few
+const ALGO = /^\s*(?:algorithm|keyAlgorithm|key_algorithm)\s*:\s*["']?ECDSA\b/;
+const SIZE = /^\s*(?:size|keySize|key_size)\s*:\s*["']?(\d+)/;
+
+// ---------- reading a file as lines of code ----------
+const DASH = /\.(?:sql|lua|hs|adb|ads)$/i;
+const FENCE = /^\s*(?:```|~~~)/;
+/** kindOf(path) → 'prose' (only fenced lines count), 'json' (no comments) or 'code' */
+function kindOf(path) {
+  const p = String(path).toLowerCase();
+  if (/\.(?:md|markdown|rst|txt|adoc)$/.test(p)) return 'prose';
+  return /\.(?:json|jsonc)$/.test(p) ? 'json' : 'code';
+}
+/** codePart(line, dash) → the line up to a comment that starts outside quotes ('--' only where the language has it) */
+function codePart(line, dash) {
+  let q = '', esc = false;
+  for (const [i, c] of line.split('').entries()) {
+    if (esc) { esc = false; continue; }
+    if (q !== '') { if (c === '\\') esc = true; else if (c === q) q = ''; continue; }
+    if (c === '"' || c === "'" || c === '`') { q = c; continue; }
+    const after = line[i + 1], before = line[i - 1];
+    const spaced = i === 0 || /\s/.test(before);
+    if (c === '#' && spaced) return line.slice(0, i);
+    if (c === '/' && after === '/' && before !== ':') return line.slice(0, i);
+    if (dash && c === '-' && after === '-' && spaced) return line.slice(0, i);
+  }
+  return line;
+}
+// stripBlocks(line, open) → { text, open }: the line without block comments (slash-star and html); open says a comment runs on past it
+function stripBlocks(line, open) {
+  let out = '', rest = line, inside = open;
+  for (;;) {
+    const m = (inside ? /\*\/|-->/ : /\/\*|<!--/).exec(rest);
+    if (m === null) return { text: inside ? out : out + rest, open: inside };
+    if (!inside) out += rest.slice(0, m.index);
+    rest = rest.slice(m.index + m[0].length);
+    inside = !inside;
+  }
+}
+// the size under an 'algorithm: ECDSA' line, within three lines: 256 is P-256, anything else is another curve
+function sizeFamily(lines, i) {
+  const m = lines.slice(i + 1, i + 4).map((l) => SIZE.exec(l)).find((x) => x !== null);
+  return m === undefined ? null : m[1] === '256' ? 'p256' : 'ecc';
+}
+// what the line rules find on one line of code: [[family, rule id]]; a named curve beats the generic EC word
+function lineHits(ln, size) {
+  const hybrid = HYBRID.test(ln);
+  const hit = RULES.filter((r) => !(hybrid && r.id === 'ecc-x') && r.re.test(ln));
+  const named = size === 'p256' || hit.some((r) => r.family === 'p256' || r.id === 'ecc-curve' || r.id === 'ecc-ed' || r.id === 'ecc-x');
+  const out = hit.filter((r) => r.id !== 'ecc-generic' || !named).map((r) => [r.family, r.id]);
+  if (size !== null) out.push([size, 'cert-manager-key']);
+  return out;
+}
+
+const SSH_LINE = /(?:^|[\s"',=])((?:sk-)?(?:ecdsa-sha2-nistp(?:256|384|521)|ssh-rsa|ssh-ed25519|ssh-dss))(?:@openssh\.com)?\s+AAAA[A-Za-z0-9+/=]{16,}/;
+const B64_VALUE = /^\s*[\w.\-"']+\s*:\s*["']?([A-Za-z0-9+/]{120,}={0,2})["']?\s*$/;
+
+/** scanText(path, text) → every lock the file holds, one finding per (line, family) */
+function scanText(path, text) {
+  const t = typeof text === 'string' ? text : '';
+  const p = typeof path === 'string' ? path : '';
+  const lines = t.split(/\r?\n/);
+  const found = [];
+  const skip = new Set();
+  const seen = new Set();
+  const add = (line, family, via, deadline) => {
+    const key = line + ':' + family;
+    if (seen.has(key)) return;
+    seen.add(key);
+    found.push({ path: p, line, family, id: idOf(family, via), via, deadline: deadline === true });
+  };
+  // 1 — PEM blocks: certificates are opened; keys and requests are read for their algorithm
+  const certs = [];
+  for (const blk of pemBlocks(lines)) {
+    for (let l = blk.line; l <= blk.last; l++) skip.add(l);
+    const bytes = fromBase64(blk.body);
+    if (bytes === null) continue;
+    if (CERTS.includes(blk.type)) {
+      const c = parseCert(bytes);
+      if (c !== null) certs.push({ c, line: blk.line });
+      continue;
+    }
+    const family = Object.hasOwn(BLOCKS, blk.type) ? BLOCKS[blk.type](bytes) : null;
+    if (family !== null) add(blk.line, family, KEY_WORDS[family] + ' (PEM ' + blk.type + ')');
+  }
+  certs.forEach((x, i) => {
+    const f = certFinding(p, x.line, x.c, certs.some((y, j) => j !== i && sameBytes(y.c.issuer, x.c.subject)));
+    seen.add(f.line + ':' + f.family);
+    found.push(f);
+  });
+  // 2 — a certificate hidden in a base64 value (a Kubernetes secret's tls.crt)
+  lines.forEach((ln, i) => {
+    const m = B64_VALUE.exec(ln);
+    const inner = m === null ? null : fromBase64(m[1]);
+    if (inner === null || !ascii(inner, 0, 11).startsWith('-----BEGIN ')) return;
+    skip.add(i + 1);
+    for (const f of scanText(p, ascii(inner, 0, inner.length))) add(i + 1, f.family, f.via, f.deadline);
+  });
+  // 3 — one-line SSH keys
+  lines.forEach((ln, i) => {
+    const m = skip.has(i + 1) ? null : SSH_LINE.exec(ln);
+    if (m !== null) { const f = SSH_TYPES[m[1].replace(/^sk-/, '')]; add(i + 1, f, KEY_WORDS[f] + ' (SSH public key)'); }
+  });
+  // 4 — the line rules, on code only
+  const kind = kindOf(p);
+  let fence = false, open = false;
+  lines.forEach((raw, i) => {
+    if (skip.has(i + 1) || raw.length > 2000) return;
+    let ln = raw;
+    if (kind === 'prose') {
+      if (FENCE.test(ln)) { fence = !fence; return; }
+      if (!fence) return;
+    }
+    if (kind === 'code') {
+      const s = stripBlocks(ln, open);
+      open = s.open;
+      ln = codePart(s.text, DASH.test(p));
+      if (/^\s*\*(?!\/)/.test(raw)) return;
+    }
+    // multi-line: 'algorithm: ECDSA' with a 256 size just below is a P-256 key; any other size, another curve
+    for (const [family, id] of lineHits(ln, ALGO.test(ln) ? sizeFamily(lines, i) : null)) add(i + 1, family, id);
+  });
+  return found.sort((a, b) => a.line - b.line);
+}
+
+/** scanFiles({ path: text }) → every finding, in path then line order */
+function scanFiles(files) {
+  const out = [];
+  if (files === null || typeof files !== 'object') return out;
+  for (const path of Object.keys(files).sort()) out.push(...scanText(path, files[path]));
+  return out;
+}
+
+/** chains(findings) → per file that holds certificates: how many, and whether a CA with a P-256 key is among them */
+function chains(findings) {
+  const by = new Map();
+  for (const f of Array.isArray(findings) ? findings : []) {
+    if (!/-cert$/.test(f.family)) continue;
+    const c = by.get(f.path) || { path: f.path, certs: 0, p256Ca: 0, p256Leaf: 0, deadline: false };
+    c.certs++;
+    if (f.family === 'p256-ca-cert') { c.p256Ca++; c.deadline = true; }
+    if (f.family === 'p256-leaf-cert') c.p256Leaf++;
+    by.set(f.path, c);
+  }
+  return [...by.keys()].sort().map((k) => by.get(k));
+}
+return { DEADLINE, FAMILY_LIST, tlv, kids, seq, oid, intBits, parseCert, fromBase64, u32, opensshType, keyFamily, pemBlocks, sameBytes, RULES, kindOf, codePart, stripBlocks, sizeFamily, lineHits, scanText, scanFiles, chains };
+})();
+
 // src/claims.mjs, inlined byte for byte (imports read the scopes above; export removed)
 const CLAIMS = (() => {
-// claims.mjs — this build's claims, each a verdict worked out from the recorded run and nothing else. A claim with
-// no run behind it is PENDING (pass: null): never passed, never failed, by default. Write the bars here BEFORE the
-// run, then seal (node scripts/seal.mjs): the seal freezes this file.
+// claims.mjs — this build's claims, each a verdict worked out from a recorded run and nothing else. A claim with no run
+// behind it is PENDING (pass: null): never passed, never failed, by default. The bars here are the bars in CLAIMS.md,
+// written and sealed BEFORE the runs; no bar is moved after a run, and a claim that fails stays on the page, failed.
 //
-//   CLAIMS                the claims, each with its bar in words and the test that rules on a run
-//   verdicts(run)         → [{ id, name, bar, pass, result }]
-//   receipts(run)         → the page's receipts: [{ was, now, label }], or [] while nothing is measured
-// Pure and total. Start by replacing the two example claims with your own.
-const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
-const int = (x) => Number.isInteger(x) && x >= 0;
+//   CLAIMS                the claims, each with its bar in words and the test that rules on its part of a run
+//   verdicts(run)         → [{ id, name, bar, pass, result }]; run = { p1, m1, v1 }, each the record src/run.mjs makes
+//   receipts(run)         → the page's receipts: [{ was, now, label }], one for each claim whose run is on file
+// Pure and total: garbage in gives pending or failed, never a throw.
+const get = (o, k) => { try { return o[k]; } catch { return undefined; } };
+const count = (v) => (Number.isInteger(v) ? Math.max(v, 0) : 0);
+const list = (x) => (Array.isArray(x) ? x : []);
+const pct = (a, b) => (b > 0 ? Math.round((1000 * a) / b) / 10 : 0);
+
+const RECALL_FLOOR = 0.85, CORRECT = 3, WRONG = 4, ORIGINAL = 1;
+
+const side = (r) => ({ found: count(get(r, 'found')), where: count(get(r, 'locationOnly')), fp: count(get(r, 'falsePositives')), wrong: count(get(r, 'wrongVerdict')) });
+const p1 = (run) => {
+  const total = count(get(get(run, 'corpus'), 'expected')), decoys = count(get(get(run, 'corpus'), 'decoys'));
+  const a = side(get(run, 'certScan')), b = side(get(run, 'audit'));
+  const committed = get(run, 'committedOk') === true;
+  const pass = committed && a.found >= Math.ceil(RECALL_FLOOR * total) && a.found > b.found && a.found <= total && a.wrong === 0 && a.fp === 0;
+  return { pass, result: `${a.found} of ${total} planted uses found by cert-scan (${pct(a.found, total)}%), against ${b.found} of ${total} (${pct(b.found, total)}%) by the audit as it stands; ${a.wrong} certificates given the wrong verdict; ${a.fp} of ${decoys} safe lines flagged by cert-scan (${b.fp} by the audit)` };
+};
+const v1 = (run) => {
+  const good = list(get(run, 'correct')), bad = list(get(run, 'wrong')), orig = list(get(run, 'original'));
+  const verified = good.filter((x) => get(x, 'verified') === true).length;
+  const caught = bad.filter((x) => get(x, 'verified') === false && list(get(x, 'failed')).includes(get(x, 'catches'))).length;
+  const slipped = bad.filter((x) => get(x, 'verified') !== false).length;
+  const old = orig.filter((x) => get(x, 'verified') === false).length;
+  const pass = good.length === CORRECT && verified === CORRECT && bad.length === WRONG && caught === WRONG && slipped === 0 && orig.length === ORIGINAL && old === ORIGINAL;
+  return { pass, result: `${verified} of ${good.length} correct migrations verified; ${caught} of ${bad.length} subtly wrong ones caught by the check named in advance (${slipped} slipped through); ${old} of ${orig.length} unmigrated repositories failed` };
+};
+const m1 = (run) => {
+  const opened = list(get(run, 'opened')), held = list(get(run, 'held'));
+  const good = opened.filter((x) => get(x, 'status') === 'opened' && get(x, 'testsBefore') === true && get(x, 'testsAfter') === true && get(x, 'swapped') === true && get(x, 'merged') === false && typeof get(x, 'url') === 'string').length;
+  const kept = held.filter((x) => get(x, 'status') === 'held' && get(x, 'pr') === null && get(x, 'treeRestored') === true).length;
+  const pass = opened.length >= 1 && good === opened.length && held.length >= 1 && kept === held.length;
+  return { pass, result: `${good} of ${opened.length} pull requests opened with the tests green before and after and the old setting gone, none merged by the tool; ${kept} of ${held.length} breaking migrations held back and never opened` };
+};
 
 const CLAIMS = [
-  { id: 'C1', name: 'The run is whole', bar: 'every problem the seal fixed has a record in the run',
-    test: (run) => ({ pass: get(run, 'records').length === get(run, 'planned'), result: `${get(run, 'records').length} of ${get(run, 'planned')} problems have a record` }) },
-  { id: 'C2', name: 'It is right more often than it was', bar: 'more problems are right after than before',
-    test: (run) => { const before = get(run, 'records').filter((r) => get(r, 'before') === true).length, after = get(run, 'records').filter((r) => get(r, 'after') === true).length; return { pass: after > before, result: `right before ${before}, right after ${after}` }; } },
+  { id: 'P1', part: 'p1', name: 'It finds the locks, P-256 certificate chains among them, better than the audit does', test: p1,
+    bar: `on a blind corpus whose hashes were committed before any scan: cert-scan finds at least ${RECALL_FLOOR * 100}% of the planted P-256 certificate chains and RSA and elliptic-curve uses, and more of them than the audit as it stands; every certificate it finds gets the right deadline verdict (a CA with a P-256 key, or not). Control: not one line of GREEN primitives (SHA-256, AES-256 and the rest) is flagged` },
+  { id: 'M1', part: 'm1', name: 'It opens a tested migration pull request, and holds back one that breaks the tests', test: m1, waits: 'sealed and pushed; the run on real repositories waits for Simon\'s seal',
+    bar: 'on the repositories Simon names: each pull request opened builds, passes the repository\'s own tests before and after, and has swapped the primitive; none is merged by the tool. Control: a migration that breaks the repository\'s tests is held back and never opened, and the working tree is put back exactly' },
+  { id: 'V1', part: 'v1', name: 'It tells a correct migration from a subtly wrong one', test: v1,
+    bar: `${CORRECT} correct migrations verify: a hybrid handshake succeeds, the tests still pass, no silent fallback. ${WRONG} subtly wrong ones (still fall back to P-256, leave the post-quantum half out of the key, or go on with one primitive when the other fails) are each caught by the check named before the run. Control: the unmigrated repository fails` },
 ];
-
-const whole = (run) => Array.isArray(get(run, 'records')) && int(get(run, 'planned')) && run.planned > 0;
 
 function verdicts(run) {
   return CLAIMS.map((c) => {
-    const r = whole(run) ? c.test(run) : { pass: null, result: 'the run has not been made' };
-    return { id: c.id, name: c.name, bar: c.bar, pass: r.pass, result: r.result };
+    const part = get(run, c.part);
+    if (part === null || typeof part !== 'object') return { id: c.id, name: c.name, bar: c.bar, pass: null, result: c.waits ?? 'the run has not been made' };
+    let r;
+    try { r = c.test(part); } catch { r = { pass: false, result: 'the record cannot be read' }; }
+    return { id: c.id, name: c.name, bar: c.bar, pass: r.pass === true, result: r.result };
   });
 }
 
 function receipts(run) {
-  if (!whole(run)) return [];
-  const n = run.records.length, before = run.records.filter((r) => get(r, 'before') === true).length, after = run.records.filter((r) => get(r, 'after') === true).length;
-  return [{ was: String(before), now: String(after), label: `right, of ${n} sealed problems: before, then after` }];
+  const out = [], p = get(run, 'p1'), v = get(run, 'v1');
+  if (p !== null && typeof p === 'object') {
+    const total = count(get(get(p, 'corpus'), 'expected'));
+    out.push({ was: `${count(get(get(p, 'audit'), 'found'))} of ${total}`, now: `${count(get(get(p, 'certScan'), 'found'))} of ${total}`, label: 'planted uses found on the blind corpus: the audit as it stands, then cert-scan' });
+  }
+  if (v !== null && typeof v === 'object') {
+    const bad = list(get(v, 'wrong'));
+    out.push({ was: `${bad.length} wrong`, now: `${bad.filter((x) => get(x, 'verified') === false).length} caught`, label: 'subtly wrong migrations, then those the verifier refused' });
+  }
+  return out;
 }
-return { CLAIMS, verdicts, receipts };
+return { RECALL_FLOOR, CLAIMS, verdicts, receipts };
 })();
 
 // app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
-// Every number it writes is worked out here from data/run.json by src/claims.mjs. With no run, it says "sealing now".
+// Every verdict it writes is worked out here from the recorded runs (data/run-*.json) by src/claims.mjs, and the two
+// buttons that scan and re-make run the same kernels the sealed runs used. With no run on file, a claim says "sealing now".
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
+const getJSON = async (p) => { try { const r = await fetch(p, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch { return null; } };
 const SEALING = '<span class="tag gd">sealing now</span>';
-const S = { run: null, verdicts: [], crystal: null };
+const WAITING = '<span class="tag gd">sealed · waiting for Simon\'s seal</span>';
+const PARTS = ['p1', 'v1', 'm1'];
+const LABELS = { p1: 'planted uses found on the blind corpus: the audit as it stands, then cert-scan', v1: 'subtly wrong migrations, then those the verifier refused' };
+const S = { run: { p1: null, v1: null, m1: null }, gates: null, live: null, rehearsal: null, commit: null, crystal: null };
+const bind = (key, text) => { for (const e of document.querySelectorAll(`[data-bind="${key}"]`)) e.textContent = text; };
+const tick = (ok) => (ok ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>');
+const FAMILY = { 'p256-ca-cert': 'P-256 certificate authority', 'p256-leaf-cert': 'P-256 site certificate', 'rsa-cert': 'RSA certificate', 'ecc-cert': 'other elliptic-curve certificate', p256: 'P-256 use', rsa: 'RSA use', ecc: 'elliptic-curve use', legacy: 'legacy cryptography' };
 
 function render() {
-  S.verdicts = CLAIMS.verdicts(S.run);
-  const rc = CLAIMS.receipts(S.run);
-  $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
-  $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}</div></div>`).join('');
-  const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
-  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
-  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
+  const v = CLAIMS.verdicts(S.run), rc = CLAIMS.receipts(S.run), present = PARTS.filter((p) => S.run[p] && rcOf(p));
+  const waiting = S.run.m1 ? '' : `<div class="stat reveal"><div class="n" style="font-size:clamp(18px,5.2cqi,38px)"><span class="wait">waiting</span></div><div class="lab">M1, the tested pull request on real repositories: the claim, its bar and its control are sealed and pushed. The run waits for its owner. ${WAITING}</div><a class="src" href="https://github.com/sjgant80-hub/pq-migrate/blob/main/CLAIMS.md">the sealed claim ↗</a></div>`;
+  $('receipts').innerHTML = rc.length
+    ? rc.map((r, i) => `<div class="stat reveal"><div class="n" style="font-size:clamp(18px,5.2cqi,38px)"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(LABELS[present[i]] || r.label)}</div><a class="src" href="data/run-${present[i]}.json">receipt: the recorded ${present[i].toUpperCase()} run ↗</a></div>`).join('') + waiting
+    : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>${waiting}`;
+  $('claimStack').innerHTML = v.map((x) => `<div class="srow ${x.pass === false ? 'red' : x.pass === null ? 'gold' : ''}"><div class="d">${x.id}</div><div class="nm"><b>${esc(x.name)}</b><span>${esc(x.result)}</span><span>Bar: ${esc(x.bar)}</span>${x.pass === true ? '<span class="tag cy">pass</span>' : x.pass === false ? '<span class="tag rd">fail · kept</span>' : WAITING}</div></div>`).join('');
+  const n = (p) => v.filter((x) => x.pass === p).length;
+  $('facet').innerHTML = `${n(true)} claims passed, self-checked · ${n(false)} failed and kept · ${n(null)} sealed, waiting · point at a face`;
+  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (v[i] ? (v[i].pass === true ? 1 : v[i].pass === false ? 3 : 2) : 0)));
+  const g = S.gates;
+  bind('gateKilled', g ? String(g.killed) : '0'); bind('gateTotal', g ? String(g.total) : '0'); bind('gateFiles', g ? String(Object.keys(g.files).length) : '0');
+  trace();
+}
+// a receipt is shown only for a run that is on file
+const rcOf = (p) => CLAIMS.receipts({ [p]: S.run[p] }).length > 0;
+
+// ── the traces: what was recorded, as it was recorded ────────────────────────────────────────────────
+const CHECKS = ['no-old-primitive', 'layer-loads', 'kem-roundtrip', 'kem-needs-pq', 'kem-needs-classical', 'kem-fails-closed', 'tls-hybrid', 'tls-no-fallback', 'repo-tests'];
+function trace() {
+  const v = S.run.v1, out = [];
+  if (v) {
+    const all = [...v.correct.map((x) => ({ ...x, role: 'right' })), ...v.wrong.map((x) => ({ ...x, role: 'wrong' })), ...v.original.map((x) => ({ ...x, role: 'original' }))];
+    const pick = ['migrated-tls-api', 'groups-keep-p256-hidden', 'pq-half-dropped', 'fails-open', 'unmigrated-tls-api'].map((id) => all.find((x) => x.id === id)).filter(Boolean);
+    const cell = (x, id) => { const c = (x.checks || []).find((k) => k.id === id); return c ? (c.skipped ? '–' : tick(c.ok)) : ''; };
+    out.push(`<p><b>V1, as recorded.</b> Each column is one repository, measured. A tick is a check that held; a cross is one that did not. A wrong migration should fail the check named for it, and a right one none.</p><table><tr><th>Check</th>${pick.map((x) => `<th>${esc(x.id)}<br>(${esc(x.role)})</th>`).join('')}</tr>${CHECKS.map((id) => `<tr><td><code>${esc(id)}</code></td>${pick.map((x) => `<td>${cell(x, id)}</td>`).join('')}</tr>`).join('')}<tr><td>Verdict</td>${pick.map((x) => `<td>${x.verified ? 'verified' : 'refused'}</td>`).join('')}</tr></table>`);
+    const hidden = all.find((x) => x.id === 'groups-keep-p256-hidden');
+    if (hidden) out.push(`<p><b>The hidden one.</b> <code>groups-keep-p256-hidden</code> builds the old group's name from two pieces, so no text search can find it. Its text-search check ${tick(!hidden.failed.includes('no-old-primitive'))} passed, and only the handshake check (<code>tls-no-fallback</code>) ${tick(!hidden.failed.includes('tls-no-fallback'))} caught it: a client offering only the old group got in.</p>`);
+  } else out.push('<p>V1 has no recorded run yet. It is sealed and pending.</p>');
+  $('trace').innerHTML = out.join('');
+  const l = S.live;
+  $('liveTrace').innerHTML = l ? `<p><b>Read on ${esc(l.readOn)}.</b> ${esc(l.read)} of ${esc(l.hosts)} well-known sites answered, and <b>${esc(l.deadline)}</b> of them send a certificate authority with a P-256 key in the chain. Chrome's rule is about the chain Chrome builds to a root it trusts, which can differ from the one a server sends, so this is where to look and not a verdict. ${esc(l.note)}.</p><table><tr><th>Site</th><th>Site key</th><th>Authorities in the chain sent</th><th>P-256 authority sent</th></tr>${l.rows.filter((r) => r.certs).map((r) => `<tr><td>${esc(r.host)}</td><td>${esc(r.certs[0].key)}</td><td>${esc(r.certs.slice(1).map((c) => c.key).join(', ') || 'none sent')}</td><td>${r.deadline ? '<span class="cross">yes</span>' : 'no'}</td></tr>`).join('')}</table><p>The root is not sent by a server, so a P-256 root is not seen here. This under-counts. It is an observation on one day, not a claim.</p>` : 'The reading of live sites is not on file.';
+  const m = S.rehearsal;
+  $('rehearsal').innerHTML = m ? `<p><b>${esc(m.note)}.</b></p><table><tr><th>Made-up repository</th><th>Should</th><th>Did</th><th>Tests before, after</th><th>Changed</th><th>Left for a person</th><th>Tree put back</th></tr>${m.rows.map((r) => `<tr><td>${esc(r.id)}</td><td>${esc(r.expect)}</td><td>${esc(r.status)} ${tick(r.matches)}</td><td>${r.testsBefore === null ? '–' : tick(r.testsBefore)} ${r.testsAfter === null ? '–' : tick(r.testsAfter)}</td><td>${esc(r.edits.map((e) => `${e.path} ×${e.count}`).join(', ') || 'nothing')}</td><td>${esc(r.manual)}</td><td>${r.treeRestored === null ? 'n/a (a branch)' : tick(r.treeRestored)}</td></tr>`).join('')}</table>` : 'The rehearsal is not on file.';
+}
+
+// ── the buttons ──────────────────────────────────────────────────────────────────────────────────────
+function scan() {
+  const out = $('scanOut'), text = $('box').value;
+  const found = CERTSCAN.scanText('pasted', text), ch = CERTSCAN.chains(found);
+  if (found.length === 0) { out.innerHTML = 'Nothing found in what is in the box. That means no rule matched: safe primitives, comments and prose are not flagged.'; return; }
+  const d = CERTSCAN.DEADLINE;
+  out.innerHTML = found.map((f) => `line ${esc(f.line)} · <b>${esc(FAMILY[f.family] || f.family)}</b> · ${esc(f.via)}${f.deadline ? ' <span class="cross">Chrome\'s rule (' + esc(d.date) + ')</span>' : ''}`).join('<br>')
+    + (ch.length ? `<br><br>${ch.map((c) => `Chain: ${esc(c.certs)} certificates, ${esc(c.p256Ca)} certificate ${c.p256Ca === 1 ? 'authority' : 'authorities'} with a P-256 key. ${c.deadline ? '<b>Chrome\'s rule reaches this chain.</b> Only the authority can fix it: ask for a certificate from a chain with no P-256 authority.' : 'Chrome\'s rule does not reach this chain.'}`).join('<br>')}` : '');
 }
 function rejudge() {
   const again = CLAIMS.verdicts(S.run);
-  $('rejudgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
+  $('rejudgeOut').innerHTML = `<b>Judged again here.</b><br>${again.map((v) => `${v.id} ${v.pass === true ? 'pass ' + tick(true) : v.pass === false ? 'FAIL ' + tick(false) : 'sealed, waiting'} · ${esc(v.result)}`).join('<br>')}`;
 }
+const hex = async (text) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+async function rerun() {
+  const out = $('rejudgeOut'), kept = S.run.p1;
+  if (!kept || !S.commit) { out.textContent = 'There is no recorded P1 run to compare with, so there is nothing to make again.'; return; }
+  out.textContent = 'Making the corpus from its seed and checking it against the hashes committed before any scan…';
+  try {
+    const { generate } = await import('./blind/gen/gen.mjs'), RUNMOD = await import('./src/run.mjs');
+    const corpus = generate(RUNMOD.SEEDS.blind), names = Object.keys(corpus.files).sort();
+    let tree = '';
+    for (const p of names) tree += `${p}\0${await hex(corpus.files[p])}\n`;
+    const checks = [['the corpus tree', await hex(tree) === S.commit.treeSha256], ['its labels', await hex(JSON.stringify({ expected: corpus.expected, decoys: corpus.decoys })) === S.commit.labelsSha256], ['the seed', await hex(String(RUNMOD.SEEDS.blind)) === S.commit.seedSha256]];
+    out.innerHTML = `${checks.map(([k, ok]) => `${k} matches the hashes committed first ${tick(ok)}`).join('<br>')}<br>Scanning with both scanners…`;
+    const made = RUNMOD.runP1(corpus, checks.every(([, ok]) => ok)), recorded = { ...kept };
+    delete recorded.seal; delete recorded.sealCommit;
+    const same = JSON.stringify(made) === JSON.stringify(recorded);
+    out.innerHTML = `${checks.map(([k, ok]) => `${k} matches the hashes committed first ${tick(ok)}`).join('<br>')}<br><b>Made again in this tab.</b> cert-scan ${made.certScan.found} of ${made.corpus.expected}, the audit ${made.audit.found} of ${made.corpus.expected}: ${same ? 'identical to the recorded run, byte for byte' : 'DIFFERS from the recorded run'} ${tick(same)}<br>V1 needs Node 25 and openssl: the build makes it again on every change.`;
+  } catch (e) { out.textContent = 'This browser could not load the modules: ' + String(e && e.message ? e.message : e).slice(0, 160); }
+}
+
 const ready = (async () => {
   const published = await getJSON('data/published.json');
-  S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
+  for (const p of PARTS) S.run[p] = published && Array.isArray(published.parts) && published.parts.includes(p) ? await getJSON(`data/run-${p}.json`) : null;   // asked for only when it is on file
+  S.gates = await getJSON('data/gates.json');
+  S.live = await getJSON('data/live-chains.json');
+  S.rehearsal = await getJSON('data/rehearsal-m1.json');
+  S.commit = await getJSON('data/blind-commit.json');
+  const sample = await getJSON('data/sample.json');
+  $('box').value = sample && typeof sample.text === 'string' ? sample.text : '';
   render();
+  $('scan').addEventListener('click', scan);
   $('rejudge').addEventListener('click', rejudge);
+  $('rerun').addEventListener('click', rerun);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
-  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
+  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = CLAIMS.verdicts(S.run)[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept in red' : 'sealed, waiting'}`; }); }
   HOUSE.reveal(document); HOUSE.light(document);
 })();
-window.__build = { ready, S, render, rejudge };
+window.__build = { ready, S, render, rejudge, scan, rerun };
 </script>
 </body>
 </html>

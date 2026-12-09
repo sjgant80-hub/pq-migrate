@@ -1,0 +1,68 @@
+{
+ "witness": "v0.7",
+ "total": 404,
+ "killed": 404,
+ "clean": true,
+ "files": {
+  "layer/index.mjs": {
+   "total": 26,
+   "killed": 26,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/probe.mjs": {
+   "total": 8,
+   "killed": 8,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/migrate-pr.mjs": {
+   "total": 40,
+   "killed": 40,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/migrate-verify.mjs": {
+   "total": 51,
+   "killed": 51,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/synth.mjs": {
+   "total": 9,
+   "killed": 9,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/run.mjs": {
+   "total": 32,
+   "killed": 32,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/claims.mjs": {
+   "total": 64,
+   "killed": 64,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/cert-scan.mjs": {
+   "total": 171,
+   "killed": 171,
+   "ignored": 0,
+   "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/organs/quantum-exposure/*.mjs": "the audit, byte for byte from quantum-exposure commit ae38abc; gated there, mutation CLEAN (1335 of 1335 over 19 files at its round 3)",
+  "src/hands.mjs, src/testcert.mjs, src/probe-run.mjs": "thin glue to the disk, git, openssl and a child process: it decides nothing, and is exercised end to end by test/rehearsal.test.mjs (real repositories in a temp folder, real handshakes). Not mutation-gated, and not counted as a pass.",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard"
+ }
+}

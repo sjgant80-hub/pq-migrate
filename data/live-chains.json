@@ -1,0 +1,1290 @@
+{
+ "part": "live-chains",
+ "note": "chains as served on the day named; the root is not sent, so a P-256 root is not seen",
+ "readOn": "2026-12-09",
+ "hosts": 50,
+ "read": 50,
+ "deadline": 8,
+ "rows": [
+  {
+   "host": "www.google.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-256",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 1,
+   "deadline": true
+  },
+  {
+   "host": "www.youtube.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-256",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 1,
+   "deadline": true
+  },
+  {
+   "host": "github.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-256",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    }
+   ],
+   "p256Authority": 1,
+   "deadline": true
+  },
+  {
+   "host": "www.cloudflare.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-256",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 1,
+   "deadline": true
+  },
+  {
+   "host": "www.microsoft.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.amazon.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.apple.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "en.wikipedia.org",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.mozilla.org",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.anthropic.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "stripe.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.paypal.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.bbc.co.uk",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.gov.uk",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.nhs.uk",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.lloydsbank.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.barclays.co.uk",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.hsbc.co.uk",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.ft.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-256",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 1,
+   "deadline": true
+  },
+  {
+   "host": "www.theguardian.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.reddit.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.netflix.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "nginx.org",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "letsencrypt.org",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.digicert.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "sectigo.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 4096",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 3072",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.shopify.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-256",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 1,
+   "deadline": true
+  },
+  {
+   "host": "www.atlassian.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "slack.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "zoom.us",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.salesforce.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.ibm.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.oracle.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.linkedin.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "x.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.facebook.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.instagram.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.spotify.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.dropbox.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.npmjs.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-256",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 1,
+   "deadline": true
+  },
+  {
+   "host": "pypi.org",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.docker.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "kubernetes.io",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.python.org",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "nodejs.org",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-256",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 1,
+   "deadline": true
+  },
+  {
+   "host": "go.dev",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.rust-lang.org",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 4096",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "fastly.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "www.akamai.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "ECDSA P-256",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "ECDSA P-384",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  },
+  {
+   "host": "aws.amazon.com",
+   "certs": [
+    {
+     "role": "site",
+     "key": "RSA 2048",
+     "ca": false
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    },
+    {
+     "role": "authority",
+     "key": "RSA 2048",
+     "ca": true
+    }
+   ],
+   "p256Authority": 0,
+   "deadline": false
+  }
+ ]
+}
