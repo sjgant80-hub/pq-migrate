@@ -123,5 +123,10 @@
   "path": "src/testcert.mjs",
   "primitive": "x509-classic",
   "why": "A throwaway Ed25519 certificate for a local test server, made by openssl at run time in a temporary folder and never kept. It exists so a handshake can be measured on this machine."
+ },
+ {
+  "path": "data/run-v1.json",
+  "primitive": "tls-classic",
+  "why": "The V1 record names the checks it ran (for example tls-hybrid and tls-no-fallback) as ids and ticks: text about what was measured on the made-up repositories, not a TLS setting in use."
  }
 ]
