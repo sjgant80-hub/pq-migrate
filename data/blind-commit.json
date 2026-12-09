@@ -1,0 +1,23 @@
+{
+ "v": "pq-migrate-blind/1",
+ "treeSha256": "a2e7f2a850937d2a4e7c9c490d6b24adad14bd53faf2f4ee1dec62067194cfb0",
+ "labelsSha256": "e0fa2f17a7ee9349efccba873aad1fee9205a13ee029a0fd24f78a586c3ec392",
+ "generatorSha256": "179c8c81760a0ef6fdffdb456ec782dd28bcc24e15237458362039866cead144",
+ "seedSha256": "b42c7ac2fcf94013c1799243015df7925577950772df9fc41b3e477b5ce9c474",
+ "counts": {
+  "files": 170,
+  "expected": 138,
+  "decoys": 87,
+  "perFamily": {
+   "p256": 33,
+   "rsa": 33,
+   "legacy": 19,
+   "ecc": 15,
+   "p256-leaf-cert": 9,
+   "ecc-cert": 10,
+   "rsa-cert": 10,
+   "p256-ca-cert": 9
+  }
+ },
+ "note": "Only hashes are committed. The corpus has not been scanned, and no file of it has been read by Kar."
+}

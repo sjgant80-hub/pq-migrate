@@ -1,0 +1,80 @@
+{
+  "genome": "1",
+  "name": "pq-migrate",
+  "kind": "repo",
+  "purpose": "Finds legacy crypto in your repos, opens tested migration pull requests to hybrid post-quantum, and checks the migration did not quietly keep the old lock. Built from the house standard: its claims are registered before the run, its page re-derives every number, and a failed claim stays on the page.",
+  "lane": {
+    "id": "pq-migrate-claims",
+    "accepts": "a recorded run: how many problems were planned, and a record for each",
+    "refuses": "anything that is not a run"
+  },
+  "interface": {
+    "in": "{\"planned\":2,\"records\":[{\"before\":false,\"after\":true},{\"before\":true,\"after\":true}]}",
+    "out": "verified when every claim passes on the run; unverified when any fails; refused when what is given is not a run"
+  },
+  "judge": {
+    "what": "a run is verified only when every pre-registered claim passes on it",
+    "run": "node genome/judge.mjs",
+    "cases": {
+      "good": {
+        "planned": 2,
+        "records": [
+          {
+            "before": false,
+            "after": true
+          },
+          {
+            "before": true,
+            "after": true
+          }
+        ]
+      },
+      "bad": {
+        "planned": 2,
+        "records": [
+          {
+            "before": true,
+            "after": false
+          },
+          {
+            "before": true,
+            "after": true
+          }
+        ]
+      }
+    }
+  },
+  "boundary": {
+    "run": "node genome/lane.mjs",
+    "inLane": {
+      "planned": 2,
+      "records": [
+        {
+          "before": false,
+          "after": true
+        },
+        {
+          "before": true,
+          "after": true
+        }
+      ]
+    },
+    "outOfLane": {
+      "topping": "cheese"
+    },
+    "escalate": "kar"
+  },
+  "health": {
+    "run": "node genome/health.mjs"
+  },
+  "tombstone": {
+    "apply": "node genome/tombstone.mjs apply",
+    "restore": "node genome/tombstone.mjs restore"
+  },
+  "provenance": {
+    "repo": "sjgant80-hub/pq-migrate",
+    "by": "Kar, for Simon Gant",
+    "born": "2026-12-09",
+    "grownFrom": "sjgant80-hub/house-standard"
+  }
+}
