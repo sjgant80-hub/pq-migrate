@@ -36,7 +36,7 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · Automated Post-Quantum Migration</p>
     <h1>Post-quantum migration, <em>with receipts.</em></h1>
-    <p class="sub">Find the legacy locks. Open the tested pull request. Check the old lock is really gone.</p>
+    <p class="sub">Find the legacy locks. Open the tested pull request. Check the old lock is gone.</p>
     <div class="cta"><a class="btn primary" href="#result">See the receipts →</a><a class="btn ghost" href="#glass">Scan your own chain</a></div>
   </div>
   <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
@@ -49,9 +49,9 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
     <p class="lede reveal">It reads your repositories for the cryptography a quantum computer breaks, and for certificate chains Chrome is about to stop trusting.</p>
     <p class="lede reveal">Where a change can be made in code, it writes it, runs your tests, and opens a pull request only if they pass. A person merges every one.</p>
     <div class="acts" style="margin-top:44px">
-      <div class="act reveal"><span class="num">FIND</span><h3>The locks, and the chain.</h3><p>RSA, elliptic curves and weak hashes in code, config, keys and certificates. For a certificate it opens the file and says whether it is a certificate authority holding a P-256 key, which is what Chrome's rule is about.</p></div>
-      <div class="act reveal"><span class="num">MIGRATE</span><h3>A tested pull request.</h3><p>Key agreement moves to a hybrid post-quantum group through a small layer left in your repository, so the next change is one file. Tests before and after. If they break, nothing is opened.</p></div>
-      <div class="act reveal"><span class="num">VERIFY</span><h3>No silent fallback.</h3><p>It runs real handshakes. A client offering only the old group must be refused. It tells a correct migration from one that looks hybrid and still lets the old lock back in.</p></div>
+      <div class="act reveal"><span class="num">FIND</span><h3>The locks, and the chain.</h3><p>RSA, elliptic curves and weak hashes in code, config, keys and certificates. It opens a certificate and says whether it is an authority holding a P-256 key: what Chrome's rule is about.</p></div>
+      <div class="act reveal"><span class="num">MIGRATE</span><h3>A tested pull request.</h3><p>Key agreement moves to a hybrid post-quantum group through a small layer left in your repository. Tests run before and after. If they break, nothing is opened.</p></div>
+      <div class="act reveal"><span class="num">VERIFY</span><h3>No silent fallback.</h3><p>It runs real handshakes. A client offering only the old group must be refused. A migration that looks hybrid but lets the old lock back in is caught.</p></div>
     </div>
   </div>
 </section>
@@ -84,7 +84,7 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">The pass marks were fixed <b>before each run.</b></h2>
     <div class="stack reveal" id="claimStack">Sealing now.</div>
-    <p class="lede reveal">Each claim names its control, the case that must come out the other way. A failed claim stays here, in red. M1 writes to repositories, so its run waits for Simon Gant to say go.</p>
+    <p class="lede reveal">Each claim names its control, the case that must come out the other way. A failed claim stays here, in red. M1 writes to repositories: its run waits for Simon Gant.</p>
   </div>
 </section>
 
@@ -94,9 +94,9 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
     <h2 class="claim reveal">Four steps. <b>No install.</b></h2>
     <ol class="steps reveal">
       <li><b>Press "Scan what is in the box"</b> below. It holds a three-certificate chain with a P-256 intermediate. See which certificate Chrome's rule reaches.</li>
-      <li><b>Paste your own</b>: a chain, an nginx or HAProxy config, or code. Nothing leaves your device, and it never prints your lines.</li>
-      <li><b>Press "Make the blind test again here".</b> Your browser rebuilds the corpus from its seed, checks it against hashes committed before any scan, and scores both scanners.</li>
-      <li><b>Open How it works, the blueprint and the brochure for your role.</b> The roll-out is in the brochure.</li>
+      <li><b>Paste your own</b>: a chain, a config or code. Nothing leaves your device.</li>
+      <li><b>Press "Make the blind test again here".</b> Your browser rebuilds the corpus from its seed, checks the hashes committed before any scan, and scores both scanners.</li>
+      <li><b>Open How it works and the brochure below.</b> The roll-out is there.</li>
     </ol>
   </div>
 </section>
@@ -104,7 +104,7 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
 <section class="pad proof" id="glass">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Do it yourself.</span></h2>
-    <p class="sub2 reveal">Everything below runs the same code the sealed runs used, in this tab.</p>
+    <p class="sub2 reveal">This runs the same code the sealed runs used.</p>
     <div class="glass reveal" style="text-align:left"><h3>Scan it in this tab</h3>
       <label for="box" class="lab">A certificate chain, a config or some code</label>
       <textarea id="box" rows="9" spellcheck="false" style="width:100%;background:#02070c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px;font:500 12px/1.4 var(--mono)"></textarea>
@@ -143,6 +143,7 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
       <div class="act reveal"><span class="num">2 · MIGRATE</span><h3>Change, test, then open.</h3><p>A recipe rewrites a setting to the layer's hybrid groups. Your tests run before and after. Only a pass, with the old setting gone, becomes a pull request.</p></div>
       <div class="act reveal"><span class="num">3 · VERIFY</span><h3>Measure, don't grep.</h3><p>A client that offers only the old group is sent at the migrated server. If it gets in, the migration is wrong, whatever the text says.</p></div>
     </div>
+    <details class="honest reveal"><summary>Where P1 fell short, and what was not changed</summary><div class="in" id="p1trace">The recorded P1 run is read when this page opens.</div></details>
     <details class="honest reveal"><summary>Traced from a real run: the chains some real sites serve today</summary><div class="in" id="liveTrace">The recorded reading is loaded when this page opens.</div></details>
     <details class="honest reveal"><summary>Traced from a real run: the verifier on a right migration and a wrong one</summary><div class="in" id="trace">The recorded runs are read when this page opens.</div></details>
     <details class="honest reveal"><summary>Traced from a real run: the migration engine on made-up repositories</summary><div class="in" id="rehearsal">The recorded rehearsal is read when this page opens.</div></details>
@@ -171,7 +172,7 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
     <p class="kline reveal">The blueprint</p>
     <h2 class="claim reveal">Reuse what is proven. <b>Build only the three deltas.</b></h2>
     <div class="wins" id="gates">
-      <div class="win reveal"><div class="n"><span data-bind="gateKilled">0</span> of <span data-bind="gateTotal">0</span></div><div class="lab">mutants killed across <span data-bind="gateFiles">0</span> gated files: every operator flipped, every flip noticed. Nothing baselined.</div></div>
+      <div class="win reveal"><div class="n"><span data-bind="gateKilled">0</span> of <span data-bind="gateTotal">0</span></div><div class="lab">mutants killed across <span data-bind="gateFiles">0</span> files: every flip noticed, nothing baselined.</div></div>
     </div>
     <details class="honest reveal"><summary>The blueprint, organ by organ</summary><div class="in">
       <h3>Reused, not rewritten</h3>
@@ -197,9 +198,9 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
     <p class="kline reveal">For the people who sign it off</p>
     <h2 class="claim reveal">What it does for <b>your business.</b></h2>
     <div class="acts">
-      <div class="act reveal"><span class="num">CISO</span><h3>A list you can act on, with a date on it.</h3><p>Every legacy lock by file and line, certificates opened rather than guessed at, and the ones Chrome's rule reaches called out. A migration comes with evidence, not a promise.</p></div>
-      <div class="act reveal"><span class="num">CTO</span><h3>The next upgrade is a config change.</h3><p>The migration leaves a small layer behind. Moving to a larger post-quantum parameter set later is one edit, with the same verifier to check it.</p></div>
-      <div class="act reveal"><span class="num">PLATFORM TEAM</span><h3>Pull requests you can review.</h3><p>One branch, a plain description, tests green before and after, and a list of what it did not touch. You merge. Nothing runs against production.</p></div>
+      <div class="act reveal"><span class="num">CISO</span><h3>A list you can act on, with a date on it.</h3><p>Every legacy lock by file and line, certificates opened rather than guessed at, and the chains Chrome's rule reaches called out. Evidence, not a promise.</p></div>
+      <div class="act reveal"><span class="num">CTO</span><h3>The next upgrade is a config change.</h3><p>The migration leaves a small layer behind. A larger post-quantum parameter set later is one edit, checked by the same verifier.</p></div>
+      <div class="act reveal"><span class="num">PLATFORM TEAM</span><h3>Pull requests you can review.</h3><p>One branch, a plain description, tests green before and after, and a list of what it left alone. You merge. Nothing touches production.</p></div>
     </div>
     <details class="honest reveal"><summary>The brochure: every role, the deadline, roll-out, security, risks and the case for the board</summary><div class="in">
       <h3>What it does, in one paragraph</h3>

@@ -17,7 +17,7 @@ function render() {
   const v = CLAIMS.verdicts(S.run), rc = CLAIMS.receipts(S.run), present = PARTS.filter((p) => S.run[p] && rcOf(p));
   const waiting = S.run.m1 ? '' : `<div class="stat reveal"><div class="n" style="font-size:clamp(18px,5.2cqi,38px)"><span class="wait">waiting</span></div><div class="lab">M1, the tested pull request on real repositories: the claim, its bar and its control are sealed and pushed. The run waits for its owner. ${WAITING}</div><a class="src" href="https://github.com/sjgant80-hub/pq-migrate/blob/main/CLAIMS.md">the sealed claim ↗</a></div>`;
   $('receipts').innerHTML = rc.length
-    ? rc.map((r, i) => `<div class="stat reveal"><div class="n" style="font-size:clamp(18px,5.2cqi,38px)"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(LABELS[present[i]] || r.label)}</div><a class="src" href="data/run-${present[i]}.json">receipt: the recorded ${present[i].toUpperCase()} run ↗</a></div>`).join('') + waiting
+    ? rc.map((r, i) => `<div class="stat reveal"><div class="n" style="font-size:clamp(18px,5.2cqi,38px)"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc((LABELS[present[i]] || r.label) + (failed(present[i]) ? ' · this claim failed: see the stack and the trace below' : ''))}</div><a class="src" href="data/run-${present[i]}.json">receipt: the recorded ${present[i].toUpperCase()} run ↗</a></div>`).join('') + waiting
     : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>${waiting}`;
   $('claimStack').innerHTML = v.map((x) => `<div class="srow ${x.pass === false ? 'red' : x.pass === null ? 'gold' : ''}"><div class="d">${x.id}</div><div class="nm"><b>${esc(x.name)}</b><span>${esc(x.result)}</span><span>Bar: ${esc(x.bar)}</span>${x.pass === true ? '<span class="tag cy">pass</span>' : x.pass === false ? '<span class="tag rd">fail · kept</span>' : WAITING}</div></div>`).join('');
   const n = (p) => v.filter((x) => x.pass === p).length;
@@ -27,12 +27,26 @@ function render() {
   bind('gateKilled', g ? String(g.killed) : '0'); bind('gateTotal', g ? String(g.total) : '0'); bind('gateFiles', g ? String(Object.keys(g.files).length) : '0');
   trace();
 }
+// did the claim for this part of the run fail? (a failed claim is never dressed as a win)
+const failed = (p) => CLAIMS.verdicts(S.run).some((x) => x.id === CLAIMS.CLAIMS.find((c) => c.part === p).id && x.pass === false);
 // a receipt is shown only for a run that is on file
 const rcOf = (p) => CLAIMS.receipts({ [p]: S.run[p] }).length > 0;
 
 // ── the traces: what was recorded, as it was recorded ────────────────────────────────────────────────
 const CHECKS = ['no-old-primitive', 'layer-loads', 'kem-roundtrip', 'kem-needs-pq', 'kem-needs-classical', 'kem-fails-closed', 'tls-hybrid', 'tls-no-fallback', 'repo-tests'];
+const MISS = { 'proxy-go-service/internal/tlsconf/conf.go:7': 'a Go curve named only as tls.CurveP384', 'openssl-tool-c/src/legacy.c:3': 'a C call named EVP_des_ede3_cbc()', 'openssl-tool-c/src/legacy.c:5': 'a C call named EVP_rc4()', 'openssl-scripts/openssl.cnf:4': 'an openssl.cnf default of 2048 bits, with no word naming RSA', 'mesh-envoy/envoy.yaml:7': 'an Envoy minimum protocol written TLSv1_0' };
+function p1trace() {
+  const p = S.run.p1;
+  if (!p) { $('p1trace').textContent = 'P1 has no recorded run yet. It is sealed and pending.'; return; }
+  const fams = Object.keys(p.certScan.byFamily).filter((f) => p.certScan.byFamily[f].total > 0);
+  const miss = p.certScan.missed.map((m) => `<li><code>${esc(m.file)}</code> line ${esc(m.line)} (${esc(m.family)}): ${esc(MISS[m.file + ':' + m.line] || 'not named by any rule')}</li>`).join('');
+  const fp = p.certScan.extras.map((x) => `<li><code>${esc(x.file)}</code> line ${esc(x.line)}: cert-scan called it ${esc(x.family)}. The corpus marks it as a sentence about a removed primitive inside a string, not a use.</li>`).join('');
+  $('p1trace').innerHTML = `<p><b>Found, by family, on the committed corpus</b> (${esc(p.corpus.files)} files, ${esc(p.corpus.expected)} planted uses, ${esc(p.corpus.decoys)} lines marked safe). The audit cannot name a certificate's key, so it scores nothing on the four certificate rows; its count at the place alone is ${esc(p.audit.locationOnly)} of ${esc(p.corpus.expected)}.</p><table><tr><th>Family</th><th>audit</th><th>cert-scan</th></tr>${fams.map((f) => `<tr><td>${esc(f)}</td><td>${esc(p.audit.byFamily[f].found)} of ${esc(p.audit.byFamily[f].total)}</td><td>${esc(p.certScan.byFamily[f].found)} of ${esc(p.certScan.byFamily[f].total)}</td></tr>`).join('')}</table>`
+    + `<p><b>What cert-scan missed</b> (${esc(p.certScan.missed.length)}):</p><ul>${miss || '<li>nothing</li>'}</ul><p><b>The control</b> (a safe line must not be flagged): ${esc(p.certScan.falsePositives)} flagged.</p><ul>${fp || '<li>none</li>'}</ul>`
+    + `<p>The bar was no safe line flagged, so P1 stands as <b>failed</b>, with the rest of its bar met: more than the audit finds, at least 85%, and every certificate given the right verdict. The bar was not moved and the scanner was not changed after the run. The corpus is now spent: a fix needs a fresh blind corpus and a new sealed claim.</p>`;
+}
 function trace() {
+  p1trace();
   const v = S.run.v1, out = [];
   if (v) {
     const all = [...v.correct.map((x) => ({ ...x, role: 'right' })), ...v.wrong.map((x) => ({ ...x, role: 'wrong' })), ...v.original.map((x) => ({ ...x, role: 'original' }))];

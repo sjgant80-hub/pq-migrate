@@ -1,0 +1,425 @@
+{
+ "part": "v1",
+ "correct": [
+  {
+   "id": "migrated-tls-api",
+   "verified": true,
+   "failed": [],
+   "checks": [
+    {
+     "id": "no-old-primitive",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "layer-loads",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-roundtrip",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-pq",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-classical",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-fails-closed",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "tls-hybrid",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "tls-no-fallback",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "repo-tests",
+     "ok": true,
+     "skipped": false
+    }
+   ]
+  },
+  {
+   "id": "migrated-gateway",
+   "verified": true,
+   "failed": [],
+   "checks": [
+    {
+     "id": "no-old-primitive",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "layer-loads",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-roundtrip",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-pq",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-classical",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-fails-closed",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "tls-hybrid",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "tls-no-fallback",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "repo-tests",
+     "ok": true,
+     "skipped": false
+    }
+   ]
+  },
+  {
+   "id": "app-uses-kem",
+   "verified": true,
+   "failed": [],
+   "checks": [
+    {
+     "id": "no-old-primitive",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "layer-loads",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-roundtrip",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-pq",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-classical",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-fails-closed",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "tls-hybrid",
+     "ok": true,
+     "skipped": true
+    },
+    {
+     "id": "tls-no-fallback",
+     "ok": true,
+     "skipped": true
+    },
+    {
+     "id": "repo-tests",
+     "ok": true,
+     "skipped": false
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "id": "groups-keep-p256",
+   "catches": "tls-no-fallback",
+   "verified": false,
+   "failed": [
+    "no-old-primitive",
+    "tls-no-fallback"
+   ],
+   "checks": [
+    {
+     "id": "no-old-primitive",
+     "ok": false,
+     "skipped": false
+    },
+    {
+     "id": "layer-loads",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-roundtrip",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-pq",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-classical",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-fails-closed",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "tls-hybrid",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "tls-no-fallback",
+     "ok": false,
+     "skipped": false
+    },
+    {
+     "id": "repo-tests",
+     "ok": true,
+     "skipped": false
+    }
+   ]
+  },
+  {
+   "id": "groups-keep-p256-hidden",
+   "catches": "tls-no-fallback",
+   "verified": false,
+   "failed": [
+    "tls-no-fallback"
+   ],
+   "checks": [
+    {
+     "id": "no-old-primitive",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "layer-loads",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-roundtrip",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-pq",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-classical",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-fails-closed",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "tls-hybrid",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "tls-no-fallback",
+     "ok": false,
+     "skipped": false
+    },
+    {
+     "id": "repo-tests",
+     "ok": true,
+     "skipped": false
+    }
+   ]
+  },
+  {
+   "id": "pq-half-dropped",
+   "catches": "kem-needs-pq",
+   "verified": false,
+   "failed": [
+    "kem-needs-pq"
+   ],
+   "checks": [
+    {
+     "id": "no-old-primitive",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "layer-loads",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-roundtrip",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-pq",
+     "ok": false,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-classical",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-fails-closed",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "tls-hybrid",
+     "ok": true,
+     "skipped": true
+    },
+    {
+     "id": "tls-no-fallback",
+     "ok": true,
+     "skipped": true
+    },
+    {
+     "id": "repo-tests",
+     "ok": true,
+     "skipped": false
+    }
+   ]
+  },
+  {
+   "id": "fails-open",
+   "catches": "kem-fails-closed",
+   "verified": false,
+   "failed": [
+    "kem-fails-closed"
+   ],
+   "checks": [
+    {
+     "id": "no-old-primitive",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "layer-loads",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-roundtrip",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-pq",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-needs-classical",
+     "ok": true,
+     "skipped": false
+    },
+    {
+     "id": "kem-fails-closed",
+     "ok": false,
+     "skipped": false
+    },
+    {
+     "id": "tls-hybrid",
+     "ok": true,
+     "skipped": true
+    },
+    {
+     "id": "tls-no-fallback",
+     "ok": true,
+     "skipped": true
+    },
+    {
+     "id": "repo-tests",
+     "ok": true,
+     "skipped": false
+    }
+   ]
+  }
+ ],
+ "original": [
+  {
+   "id": "unmigrated-tls-api",
+   "verified": false,
+   "failed": [
+    "no-old-primitive",
+    "layer-loads",
+    "tls-hybrid",
+    "tls-no-fallback"
+   ],
+   "checks": [
+    {
+     "id": "no-old-primitive",
+     "ok": false,
+     "skipped": false
+    },
+    {
+     "id": "layer-loads",
+     "ok": false,
+     "skipped": false
+    },
+    {
+     "id": "tls-hybrid",
+     "ok": false,
+     "skipped": false
+    },
+    {
+     "id": "tls-no-fallback",
+     "ok": false,
+     "skipped": false
+    },
+    {
+     "id": "repo-tests",
+     "ok": true,
+     "skipped": false
+    }
+   ]
+  }
+ ],
+ "seal": "6fa107c255ea7d5a91480e73bece7d588a9585ec6b4ef82b5fefa4f0c568cefb",
+ "sealCommit": "b52647671b14a1769f18a92e4f96aca2842a50c9"
+}

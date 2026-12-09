@@ -1,0 +1,425 @@
+{
+ "part": "p1",
+ "seed": 20261209,
+ "committedOk": true,
+ "corpus": {
+  "files": 170,
+  "expected": 138,
+  "decoys": 87
+ },
+ "certScan": {
+  "found": 133,
+  "locationOnly": 135,
+  "falsePositives": 1,
+  "wrongVerdict": 0,
+  "unlabelled": 5,
+  "byFamily": {
+   "p256-ca-cert": {
+    "found": 9,
+    "total": 9
+   },
+   "p256-leaf-cert": {
+    "found": 9,
+    "total": 9
+   },
+   "rsa-cert": {
+    "found": 10,
+    "total": 10
+   },
+   "ecc-cert": {
+    "found": 10,
+    "total": 10
+   },
+   "p256": {
+    "found": 33,
+    "total": 33
+   },
+   "rsa": {
+    "found": 32,
+    "total": 33
+   },
+   "ecc": {
+    "found": 14,
+    "total": 15
+   },
+   "legacy": {
+    "found": 16,
+    "total": 19
+   }
+  },
+  "missed": [
+   {
+    "file": "proxy-go-service/internal/tlsconf/conf.go",
+    "line": 7,
+    "family": "ecc"
+   },
+   {
+    "file": "openssl-tool-c/src/legacy.c",
+    "line": 3,
+    "family": "legacy"
+   },
+   {
+    "file": "openssl-tool-c/src/legacy.c",
+    "line": 5,
+    "family": "legacy"
+   },
+   {
+    "file": "openssl-scripts/openssl.cnf",
+    "line": 4,
+    "family": "rsa"
+   },
+   {
+    "file": "mesh-envoy/envoy.yaml",
+    "line": 7,
+    "family": "legacy"
+   }
+  ],
+  "extras": [
+   {
+    "file": "network-tf/variables.tf",
+    "line": 4,
+    "family": "rsa"
+   }
+  ]
+ },
+ "audit": {
+  "found": 80,
+  "locationOnly": 120,
+  "falsePositives": 0,
+  "wrongVerdict": 0,
+  "unlabelled": 7,
+  "byFamily": {
+   "p256-ca-cert": {
+    "found": 0,
+    "total": 9
+   },
+   "p256-leaf-cert": {
+    "found": 0,
+    "total": 9
+   },
+   "rsa-cert": {
+    "found": 0,
+    "total": 10
+   },
+   "ecc-cert": {
+    "found": 0,
+    "total": 10
+   },
+   "p256": {
+    "found": 25,
+    "total": 33
+   },
+   "rsa": {
+    "found": 29,
+    "total": 33
+   },
+   "ecc": {
+    "found": 13,
+    "total": 15
+   },
+   "legacy": {
+    "found": 13,
+    "total": 19
+   }
+  },
+  "missed": [
+   {
+    "file": "lb-haproxy/haproxy.cfg",
+    "line": 6,
+    "family": "p256"
+   },
+   {
+    "file": "lb-haproxy/haproxy.cfg",
+    "line": 9,
+    "family": "rsa"
+   },
+   {
+    "file": "lb-haproxy/haproxy.cfg",
+    "line": 10,
+    "family": "legacy"
+   },
+   {
+    "file": "k8s-cert-manager/cert-manager/secret.yaml",
+    "line": 7,
+    "family": "rsa"
+   },
+   {
+    "file": "proxy-go-service/internal/tlsconf/conf.go",
+    "line": 7,
+    "family": "ecc"
+   },
+   {
+    "file": "apache-front/conf/httpd-ssl.conf",
+    "line": 5,
+    "family": "p256"
+   },
+   {
+    "file": "apache-front/conf/httpd-ssl.conf",
+    "line": 6,
+    "family": "legacy"
+   },
+   {
+    "file": "apache-front/conf/rsa-kex.conf",
+    "line": 3,
+    "family": "rsa"
+   },
+   {
+    "file": "nginx-edge/nginx.conf",
+    "line": 6,
+    "family": "p256"
+   },
+   {
+    "file": "nginx-edge/conf.d/legacy.conf",
+    "line": 3,
+    "family": "legacy"
+   },
+   {
+    "file": "release-automation/traefik.yml",
+    "line": 5,
+    "family": "p256"
+   },
+   {
+    "file": "release-automation/traefik.yml",
+    "line": 6,
+    "family": "legacy"
+   },
+   {
+    "file": "edge-certs/certs/ops2.ardent.test/cert.pem",
+    "line": 2,
+    "family": "p256-leaf-cert"
+   },
+   {
+    "file": "edge-certs/certs/ops2.ardent.test/chain.pem",
+    "line": 2,
+    "family": "ecc-cert"
+   },
+   {
+    "file": "edge-certs/certs/ops2.ardent.test/chain.pem",
+    "line": 18,
+    "family": "rsa-cert"
+   },
+   {
+    "file": "edge-certs/certs/api3.quarry.test/cert.pem",
+    "line": 2,
+    "family": "rsa-cert"
+   },
+   {
+    "file": "edge-certs/certs/api3.quarry.test/chain.pem",
+    "line": 2,
+    "family": "p256-ca-cert"
+   },
+   {
+    "file": "edge-certs/certs/api3.quarry.test/chain.pem",
+    "line": 14,
+    "family": "p256-ca-cert"
+   },
+   {
+    "file": "edge-certs/certs/admin4.harbour.test/cert.pem",
+    "line": 2,
+    "family": "rsa-cert"
+   },
+   {
+    "file": "edge-certs/certs/admin4.harbour.test/chain.pem",
+    "line": 2,
+    "family": "rsa-cert"
+   },
+   {
+    "file": "edge-certs/certs/billing9.copper.test/fullchain.pem",
+    "line": 2,
+    "family": "ecc-cert"
+   },
+   {
+    "file": "edge-certs/certs/billing9.copper.test/fullchain.pem",
+    "line": 15,
+    "family": "ecc-cert"
+   },
+   {
+    "file": "edge-certs/certs/shop10.tidewater.test/fullchain.pem",
+    "line": 2,
+    "family": "ecc-cert"
+   },
+   {
+    "file": "edge-certs/certs/ops11.copper.test/cert.pem",
+    "line": 2,
+    "family": "rsa-cert"
+   },
+   {
+    "file": "edge-certs/certs/ops11.copper.test/chain.pem",
+    "line": 2,
+    "family": "p256-ca-cert"
+   },
+   {
+    "file": "edge-certs/certs/edge15.hollin.test/fullchain.pem",
+    "line": 2,
+    "family": "p256-leaf-cert"
+   },
+   {
+    "file": "edge-certs/certs/api16.copper.test/fullchain.pem",
+    "line": 2,
+    "family": "ecc-cert"
+   },
+   {
+    "file": "edge-certs/certs/admin17.harbour.test/fullchain.pem",
+    "line": 2,
+    "family": "p256-leaf-cert"
+   },
+   {
+    "file": "edge-certs/certs/billing18.tidewater.test/fullchain.pem",
+    "line": 2,
+    "family": "ecc-cert"
+   },
+   {
+    "file": "edge-certs/certs/admin19.kestrel.test/cert.pem",
+    "line": 2,
+    "family": "p256-leaf-cert"
+   },
+   {
+    "file": "edge-certs/certs/admin19.kestrel.test/chain.pem",
+    "line": 2,
+    "family": "p256-ca-cert"
+   },
+   {
+    "file": "edge-certs/certs/admin19.kestrel.test/chain.pem",
+    "line": 14,
+    "family": "ecc-cert"
+   },
+   {
+    "file": "hardening-ansible/roles/web/tasks/tls.yml",
+    "line": 4,
+    "family": "legacy"
+   },
+   {
+    "file": "web-crypto-app/app/curves.js",
+    "line": 3,
+    "family": "ecc"
+   },
+   {
+    "file": "pki-issuer/certs/billing1.hollin.test/fullchain.pem",
+    "line": 2,
+    "family": "p256-leaf-cert"
+   },
+   {
+    "file": "pki-issuer/certs/billing1.hollin.test/fullchain.pem",
+    "line": 14,
+    "family": "p256-ca-cert"
+   },
+   {
+    "file": "pki-issuer/certs/billing1.hollin.test/fullchain.pem",
+    "line": 26,
+    "family": "p256-ca-cert"
+   },
+   {
+    "file": "pki-issuer/certs/ledger5.harbour.test/fullchain.pem",
+    "line": 2,
+    "family": "p256-leaf-cert"
+   },
+   {
+    "file": "pki-issuer/certs/ledger5.harbour.test/fullchain.pem",
+    "line": 14,
+    "family": "p256-ca-cert"
+   },
+   {
+    "file": "pki-issuer/certs/ledger5.harbour.test/fullchain.pem",
+    "line": 26,
+    "family": "ecc-cert"
+   },
+   {
+    "file": "pki-issuer/certs/edge6.pennine.test/fullchain.pem",
+    "line": 2,
+    "family": "p256-leaf-cert"
+   },
+   {
+    "file": "pki-issuer/certs/edge6.pennine.test/fullchain.pem",
+    "line": 18,
+    "family": "rsa-cert"
+   },
+   {
+    "file": "pki-issuer/certs/edge6.pennine.test/fullchain.pem",
+    "line": 35,
+    "family": "ecc-cert"
+   },
+   {
+    "file": "pki-issuer/certs/edge7.harbour.test/fullchain.pem",
+    "line": 2,
+    "family": "p256-leaf-cert"
+   },
+   {
+    "file": "pki-issuer/certs/files8.harbour.test/fullchain.pem",
+    "line": 2,
+    "family": "rsa-cert"
+   },
+   {
+    "file": "pki-issuer/certs/mail12.marrow.test/fullchain.pem",
+    "line": 2,
+    "family": "ecc-cert"
+   },
+   {
+    "file": "pki-issuer/certs/mail12.marrow.test/fullchain.pem",
+    "line": 14,
+    "family": "p256-ca-cert"
+   },
+   {
+    "file": "pki-issuer/certs/mail12.marrow.test/fullchain.pem",
+    "line": 35,
+    "family": "rsa-cert"
+   },
+   {
+    "file": "pki-issuer/certs/ledger13.harbour.test/cert.pem",
+    "line": 2,
+    "family": "p256-leaf-cert"
+   },
+   {
+    "file": "pki-issuer/certs/ledger13.harbour.test/chain.pem",
+    "line": 2,
+    "family": "p256-ca-cert"
+   },
+   {
+    "file": "pki-issuer/certs/ledger13.harbour.test/chain.pem",
+    "line": 18,
+    "family": "rsa-cert"
+   },
+   {
+    "file": "pki-issuer/certs/auth14.hollin.test/fullchain.pem",
+    "line": 2,
+    "family": "rsa-cert"
+   },
+   {
+    "file": "storefront-php/src/Crypto/Keys.php",
+    "line": 7,
+    "family": "p256"
+   },
+   {
+    "file": "mesh-envoy/envoy.yaml",
+    "line": 6,
+    "family": "p256"
+   },
+   {
+    "file": "mesh-envoy/envoy.yaml",
+    "line": 7,
+    "family": "legacy"
+   },
+   {
+    "file": "mesh-envoy/envoy.yaml",
+    "line": 8,
+    "family": "rsa"
+   },
+   {
+    "file": "edge-gateway/src/jwt.js",
+    "line": 7,
+    "family": "p256"
+   },
+   {
+    "file": "jwks-service/config/jwks.json",
+    "line": 7,
+    "family": "p256"
+   }
+  ],
+  "extras": []
+ },
+ "bothTogether": {
+  "found": 136,
+  "falsePositives": 1
+ },
+ "seal": "6fa107c255ea7d5a91480e73bece7d588a9585ec6b4ef82b5fefa4f0c568cefb",
+ "sealCommit": "b52647671b14a1769f18a92e4f96aca2842a50c9"
+}

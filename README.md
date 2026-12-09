@@ -10,9 +10,9 @@ Chrome intends to stop trusting certificate authority keys that use ECDSA P-256 
 
 | Claim | Result |
 | --- | --- |
-| **P1** · finds the locks, P-256 chains among them, better than the audit | see the live page: sealed, then run on a blind corpus |
+| **P1** · finds the locks, P-256 chains among them, better than the audit | **fail, kept in red**: cert-scan found 133 of 138 (96.4%) against the audit's 80 (58.0%), every certificate verdict right, but it flagged 1 of 87 lines marked safe |
 | **M1** · opens a tested migration pull request; holds back one that breaks the tests | sealed and pushed; **the run on real repositories waits for Simon's seal** |
-| **V1** · tells a correct migration from a subtly wrong one | see the live page: sealed, then run |
+| **V1** · tells a correct migration from a subtly wrong one | **pass**: 3 of 3 correct verified, 4 of 4 subtly wrong caught by the check named in advance, the unmigrated one refused |
 
 Every number is a receipt on the live page. A claim is written, committed and pushed before its run (the commit is the
 seal), and a failed claim stays on the page, in red. Claims, bars and controls: [CLAIMS.md](CLAIMS.md).

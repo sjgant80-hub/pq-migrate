@@ -1,4 +1,7 @@
 {
  "v": "pq-migrate-published/1",
- "parts": []
+ "parts": [
+  "p1",
+  "v1"
+ ]
 }

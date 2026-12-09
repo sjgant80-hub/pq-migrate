@@ -1,0 +1,157 @@
+{
+ "part": "m1-rehearsal",
+ "note": "made-up repositories in a temporary folder; the pull request is a file on the same disk; this is the engine rehearsed, NOT the claim's run",
+ "rows": [
+  {
+   "id": "tls-api",
+   "expect": "opened",
+   "status": "opened",
+   "matches": true,
+   "testsBefore": true,
+   "testsAfter": true,
+   "edits": [
+    {
+     "path": "server.mjs",
+     "count": 1
+    }
+   ],
+   "manual": 1,
+   "opened": true,
+   "merged": false,
+   "treeRestored": null
+  },
+  {
+   "id": "https-gateway",
+   "expect": "opened",
+   "status": "opened",
+   "matches": true,
+   "testsBefore": true,
+   "testsAfter": true,
+   "edits": [
+    {
+     "path": "lib/https.mjs",
+     "count": 1
+    }
+   ],
+   "manual": 1,
+   "opened": true,
+   "merged": false,
+   "treeRestored": null
+  },
+  {
+   "id": "edge-config",
+   "expect": "opened",
+   "status": "opened",
+   "matches": true,
+   "testsBefore": true,
+   "testsAfter": true,
+   "edits": [
+    {
+     "path": "haproxy.cfg",
+     "count": 1
+    },
+    {
+     "path": "httpd-ssl.conf",
+     "count": 1
+    },
+    {
+     "path": "nginx.conf",
+     "count": 1
+    }
+   ],
+   "manual": 1,
+   "opened": true,
+   "merged": false,
+   "treeRestored": null
+  },
+  {
+   "id": "mixed",
+   "expect": "opened",
+   "status": "opened",
+   "matches": true,
+   "testsBefore": true,
+   "testsAfter": true,
+   "edits": [
+    {
+     "path": "nginx.conf",
+     "count": 1
+    },
+    {
+     "path": "server.mjs",
+     "count": 1
+    }
+   ],
+   "manual": 4,
+   "opened": true,
+   "merged": false,
+   "treeRestored": null
+  },
+  {
+   "id": "pinned-test",
+   "expect": "held",
+   "status": "held",
+   "matches": true,
+   "testsBefore": true,
+   "testsAfter": false,
+   "edits": [
+    {
+     "path": "server.mjs",
+     "count": 1
+    }
+   ],
+   "manual": 3,
+   "opened": false,
+   "merged": false,
+   "treeRestored": true
+  },
+  {
+   "id": "legacy-client",
+   "expect": "held",
+   "status": "held",
+   "matches": true,
+   "testsBefore": true,
+   "testsAfter": false,
+   "edits": [
+    {
+     "path": "server.mjs",
+     "count": 1
+    }
+   ],
+   "manual": 2,
+   "opened": false,
+   "merged": false,
+   "treeRestored": true
+  },
+  {
+   "id": "already-red",
+   "expect": "refused",
+   "status": "refused",
+   "matches": true,
+   "testsBefore": false,
+   "testsAfter": null,
+   "edits": [
+    {
+     "path": "server.mjs",
+     "count": 1
+    }
+   ],
+   "manual": 1,
+   "opened": false,
+   "merged": false,
+   "treeRestored": true
+  },
+  {
+   "id": "ca-chain-only",
+   "expect": "nothing",
+   "status": "nothing",
+   "matches": true,
+   "testsBefore": null,
+   "testsAfter": null,
+   "edits": [],
+   "manual": 3,
+   "opened": false,
+   "merged": false,
+   "treeRestored": true
+  }
+ ]
+}
