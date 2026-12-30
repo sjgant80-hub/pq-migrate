@@ -107,7 +107,7 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
 <section class="pad proof" id="glass">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Do it yourself.</span></h2>
-    <p class="sub2 reveal">This runs the same code the sealed runs used.</p>
+    <p class="sub2 reveal">The same code the sealed runs used.</p>
     <div class="glass reveal" style="text-align:left"><h3>Scan it in this tab</h3>
       <label for="box" class="lab">A certificate chain, a config or some code</label>
       <textarea id="box" rows="9" spellcheck="false" style="width:100%;background:#02070c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px;font:500 12px/1.4 var(--mono)"></textarea>
@@ -115,6 +115,7 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
       <p class="out" id="scanOut" aria-live="polite">Press a button. Nothing leaves your device.</p>
       <p class="out" id="rejudgeOut" aria-live="polite">Judging again reads the recorded runs. Re-making the P1 run takes a few seconds.</p>
     </div>
+    <div class="row reveal" style="justify-content:center;margin-top:18px"><button id="saveResult" class="btn primary" type="button">Save result</button></div>
     <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
       <p><b>A text lens, not a network scanner.</b> cert-scan, the claim that is measured, reads files you give it. A separate small tool reads the chain a live site serves; its dated result is under How it works and is not one of the claims.</p>
       <p><b>The sealed P1 run is one run on an AI-made corpus.</b> The corpus came from a seeded generator written by a helper that never saw the scanner, and its labels are the generator's own. It shows recall on that corpus. It does not say what recall is on your code.</p>

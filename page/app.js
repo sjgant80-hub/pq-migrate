@@ -107,6 +107,7 @@ const ready = (async () => {
   const sample = await getJSON('data/sample.json');
   $('box').value = sample && typeof sample.text === 'string' ? sample.text : '';
   render();
+  $('saveResult').addEventListener('click', saveResult);
   $('scan').addEventListener('click', scan);
   $('rejudge').addEventListener('click', rejudge);
   $('rerun').addEventListener('click', rerun);
@@ -115,3 +116,16 @@ const ready = (async () => {
   HOUSE.reveal(document); HOUSE.light(document);
 })();
 window.__build = { ready, S, render, rejudge, scan, rerun };
+
+// save what is on the glass, as it stands: every answer, and what the visitor typed
+function saveResult() {
+  const lines = [document.title, location.href.split('#')[0], new Date().toISOString(), ''];
+  for (const g of document.querySelectorAll('.glass')) {
+    lines.push(g.innerText.trim());
+    for (const el of g.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=password]),select,textarea')) if (el.value) lines.push((el.getAttribute('aria-label') || (el.labels && el.labels[0] && el.labels[0].innerText.split('\n')[0].trim()) || el.id) + ': ' + el.value);
+    lines.push('', '---', '');
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' }));
+  a.download = 'pq-migrate-result.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}

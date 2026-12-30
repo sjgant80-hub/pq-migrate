@@ -262,7 +262,7 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
 <section class="pad proof" id="glass">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Do it yourself.</span></h2>
-    <p class="sub2 reveal">This runs the same code the sealed runs used.</p>
+    <p class="sub2 reveal">The same code the sealed runs used.</p>
     <div class="glass reveal" style="text-align:left"><h3>Scan it in this tab</h3>
       <label for="box" class="lab">A certificate chain, a config or some code</label>
       <textarea id="box" rows="9" spellcheck="false" style="width:100%;background:#02070c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:10px;font:500 12px/1.4 var(--mono)"></textarea>
@@ -270,6 +270,7 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
       <p class="out" id="scanOut" aria-live="polite">Press a button. Nothing leaves your device.</p>
       <p class="out" id="rejudgeOut" aria-live="polite">Judging again reads the recorded runs. Re-making the P1 run takes a few seconds.</p>
     </div>
+    <div class="row reveal" style="justify-content:center;margin-top:18px"><button id="saveResult" class="btn primary" type="button">Save result</button></div>
     <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
       <p><b>A text lens, not a network scanner.</b> cert-scan, the claim that is measured, reads files you give it. A separate small tool reads the chain a live site serves; its dated result is under How it works and is not one of the claims.</p>
       <p><b>The sealed P1 run is one run on an AI-made corpus.</b> The corpus came from a seeded generator written by a helper that never saw the scanner, and its labels are the generator's own. It shows recall on that corpus. It does not say what recall is on your code.</p>
@@ -1279,6 +1280,7 @@ const ready = (async () => {
   const sample = await getJSON('data/sample.json');
   $('box').value = sample && typeof sample.text === 'string' ? sample.text : '';
   render();
+  $('saveResult').addEventListener('click', saveResult);
   $('scan').addEventListener('click', scan);
   $('rejudge').addEventListener('click', rejudge);
   $('rerun').addEventListener('click', rerun);
@@ -1287,6 +1289,19 @@ const ready = (async () => {
   HOUSE.reveal(document); HOUSE.light(document);
 })();
 window.__build = { ready, S, render, rejudge, scan, rerun };
+
+// save what is on the glass, as it stands: every answer, and what the visitor typed
+function saveResult() {
+  const lines = [document.title, location.href.split('#')[0], new Date().toISOString(), ''];
+  for (const g of document.querySelectorAll('.glass')) {
+    lines.push(g.innerText.trim());
+    for (const el of g.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=password]),select,textarea')) if (el.value) lines.push((el.getAttribute('aria-label') || (el.labels && el.labels[0] && el.labels[0].innerText.split('\n')[0].trim()) || el.id) + ': ' + el.value);
+    lines.push('', '---', '');
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' }));
+  a.download = 'pq-migrate-result.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 </script>
 </body>
 </html>
