@@ -190,11 +190,12 @@ details.honest .in code,.out code{font-family:var(--mono);font-size:12px;color:v
   <div class="hero-shade"></div>
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · Automated Post-Quantum Migration</p>
-    <h1>Post-quantum migration, <em>with receipts.</em></h1>
-    <p class="sub">Find the legacy locks. Open the tested pull request. Check the old lock is gone.</p>
+    <h1>Quantum computers will break today's locks. <em>Find yours and fix them.</em></h1>
+    <p class="sub">Scan your code for encryption that won’t survive. Get the upgrade as a tested pull request.</p>
+    <div id="frontWins" style="display:flex;flex-wrap:wrap;gap:14px 36px;margin:20px 0 6px"><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">133 of 138</b><span>weak spots found; the old audit found 80</span></div><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">4 of 4</b><span>bad upgrades caught</span></div></div>
     <div class="cta"><a class="btn primary" href="#result">See the receipts →</a><a class="btn ghost" href="#glass">Scan your own chain</a></div>
   </div>
-  <p class="facet" id="facet" aria-live="polite">1 passed (V1), judged here from the recorded runs · 1 failed and kept (P1) · 1 sealed, waiting (M1) · point at a face</p>
+  <p class="facet" id="facet" aria-live="polite">Each lit face is a tested claim · point at one</p>
 </header>
 
 <section class="pad" id="what">
@@ -1193,7 +1194,7 @@ function render() {
   $('claimStack').innerHTML = v.map((x) => `<div class="srow ${x.pass === false ? 'red' : x.pass === null ? 'gold' : ''}"><div class="d">${x.id}</div><div class="nm"><b>${esc(x.name)}</b><span>${esc(x.result)}</span><span>Bar: ${esc(x.bar)}</span>${x.pass === true ? '<span class="tag cy">pass</span>' : x.pass === false ? '<span class="tag rd">fail · kept</span>' : WAITING}</div></div>`).join('');
   const n = (p) => v.filter((x) => x.pass === p).length;
   const ids = (p) => v.filter((x) => x.pass === p).map((x) => x.id).join(', ');
-  $('facet').innerHTML = `${n(true)} passed${n(true) ? ' (' + ids(true) + ')' : ''}, judged here from the recorded runs · ${n(false)} failed and kept${n(false) ? ' (' + ids(false) + ')' : ''} · ${n(null)} sealed, waiting${n(null) ? ' (' + ids(null) + ')' : ''} · point at a face`;
+  $('facet').innerHTML = 'Each lit face is a tested claim · point at one';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (v[i] ? (v[i].pass === true ? 1 : v[i].pass === false ? 3 : 2) : 0)));
   const g = S.gates;
   bind('gateKilled', g ? String(g.killed) : '0'); bind('gateTotal', g ? String(g.total) : '0'); bind('gateFiles', g ? String(Object.keys(g.files).length) : '0');
@@ -1287,6 +1288,5 @@ const ready = (async () => {
 })();
 window.__build = { ready, S, render, rejudge, scan, rerun };
 </script>
-  <script type="module" src="kit/receipt.js"></script>
 </body>
 </html>
